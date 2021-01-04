@@ -1,8 +1,8 @@
-> See [compilation](Compiling.md) to get the shared libraries.
+> See [compilation](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Compiling) to get the shared libraries.
 
 - Download [the discord_sdk](https://github.com/LennyPhoenix/Godot-Discord-SDK/tree/main/demo/discord_sdk) folder from [the demo project](https://github.com/LennyPhoenix/Godot-Discord-SDK/tree/main/demo), and place it anywhere in your project.
 
-- [Compile](Compiling.md) or download the Godot Discord SDK shared libraries, and the Discord Game SDK shared libraries (`lib/` of [Discord Game SDK (3.2.0)](https://dl-game-sdk.discordapp.net/3.2.0/discord_game_sdk.zip)).
+- [Compile](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Compiling) or download the Godot Discord SDK shared libraries, and the Discord Game SDK shared libraries (`lib/` of [Discord Game SDK (3.2.0)](https://dl-game-sdk.discordapp.net/3.2.0/discord_game_sdk.zip)).
 
 - Change the paths of [the `.gdnlib` file](https://github.com/LennyPhoenix/Godot-Discord-SDK/blob/main/demo/discord_sdk/discord_game_sdk.gdnlib) to match the shared libraries you downloaded earlier.
 
