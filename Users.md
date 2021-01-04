@@ -1,3 +1,8 @@
+# Contents
+
+- [User](#user)
+- [User Manager](#user-manager)
+
 # User
 
 > `Discord.User`
