@@ -1,0 +1,16 @@
+# Godot Discord SDK Wiki
+
+Welcome to the Godot Discord SDK wiki!
+
+## A brief introduction
+
+The Godot Discord SDK is a GDNative library that allows interaction with the Discord Game SDK via GDScript in Godot.
+As it is a GDNative library, it does not require compiling the entire engine, making it extremely easy to add to your project.
+You can download the source code and compile yourself, or download the shared libraries as artefacts when the CI environment is deployed.
+
+## Contents
+
+- Installing
+- Compiling
+- The Core
+- Users
