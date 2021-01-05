@@ -2,6 +2,7 @@
 
 - [Image Dimensions](#image-dimensions)
 - [Image Handle](#image-handle)
+- [Image Manager](#image-manager)
 
 # Image Dimensions
 
@@ -66,3 +67,13 @@ Default: `0`
 The size of the image, an unsigned 32-bit integer.
 
 Default: `0`
+
+# Image Manager
+
+> `Discord.ImageManager`
+
+Extends `Reference`.
+
+## Descriptions
+
+Contains methods related to images.
