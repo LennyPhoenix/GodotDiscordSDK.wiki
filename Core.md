@@ -34,7 +34,7 @@ Returns success via `Discord.Result`, will always return `INVALID_COMMAND` if `C
 
 ### Get User Manager
 
-> `get_user_manager() -> Discord.UserManager | Discord.Result`
+> `get_user_manager() -> [Discord.UserManager](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Users#user-manager) | Discord.Result`
 
 Returns the User Manager for this Discord instance, will always return `Discord.Result.INVALID_COMMAND` if `Create` has not yet been called.
 
