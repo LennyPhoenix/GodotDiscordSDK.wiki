@@ -14,3 +14,4 @@ You can download the source code and compile yourself, or download the shared li
 - [Compiling](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Compiling)
 - [Core](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Core)
 - [Users](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Users)
+- [Images](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Images)
