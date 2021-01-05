@@ -91,7 +91,7 @@ Gets the user of a given ID, and returns it via a callback function:
 
 Gets the current user's premium type, and returns it via a callback function:
 
-`callback(result: Discord.Result, premium_type: Discord.User) -> void`
+`callback(result: Discord.Result, premium_type: Discord.PremiumType) -> void`
 
 Should only be called after the `current_user_update` signal is released.
 
