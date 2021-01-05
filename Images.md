@@ -64,3 +64,5 @@ Default: `0`
 > `size: int`
 
 The size of the image, an unsigned 32-bit integer.
+
+Default: `0`
