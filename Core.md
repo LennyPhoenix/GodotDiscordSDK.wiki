@@ -1,4 +1,5 @@
 > `Discord.Core`
+
 Extends `Reference`.
 
 ## Description
