@@ -35,3 +35,9 @@ Returns success via `Discord.Result`, will always return `INVALID_COMMAND` if `C
 > `get_user_manager() -> Discord.UserManager | Discord.Result`
 
 Returns the User Manager for this Discord instance, will always return `Discord.Result.INVALID_COMMAND` if `Create` has not yet been called.
+
+### Get Image Manager
+
+> `get_image_manager() -> Discord.ImageManager | Discord.Result`
+
+Returns the Image Manager for this Discord instance, will always return `Discord.Result.INVALID_COMMAND` if `Create` has not yet been called.
