@@ -74,7 +74,7 @@ Default: `0`
 
 Extends `Reference`.
 
-## Descriptions
+## Description
 
 Contains methods related to images.
 
