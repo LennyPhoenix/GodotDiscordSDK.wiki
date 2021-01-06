@@ -97,3 +97,21 @@ Prepares an image to later fetch data about it.
   `callback_method: String` - The callback method's name.
 
   `callback(result: Discord.Result, handle: Discord.ImageHandle)`
+
+### Get Dimensions
+
+> `get_dimensions(handle: Discord.ImageHandle) -> Discord.ImageDimensions | Discord.Result`
+
+Get's the dimensions for the given image.
+
+#### Arguments
+
+- `handle: Discord.ImageHandle` - The image data.
+
+#### Returns
+
+`Discord.ImageDimensions` - The source image's dimensions.
+
+**or**
+
+`Discord.Result` - The resulting error, if the command failed.
