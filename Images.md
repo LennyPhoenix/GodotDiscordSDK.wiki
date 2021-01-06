@@ -77,3 +77,25 @@ Extends `Reference`.
 ## Descriptions
 
 Contains methods related to images.
+
+## Methods
+
+### Fetch
+
+> `fetch(handle: Discord.ImageHandle, refresh: bool, callback_target: Object, callback_method: String) -> void`
+
+Prepares an image to later fetch data about it.
+
+**Arguments**
+
+- `handle: Discord.ImageHandle` - The image data, must contain the desired user ID and image size.
+
+- `refresh: bool` - Whether to use the cached data or to fetch anew.
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `callback(result: Discord.Result, handle: Discord.ImageHandle)`
+
+**Returns**: `void`
