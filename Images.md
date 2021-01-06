@@ -88,7 +88,7 @@ Prepares an image to later fetch data about it.
 
 #### Arguments
 
-- `handle: Discord.ImageHandle` - The image data, must contain the desired user ID and image size.
+- `handle: Discord.ImageHandle` - The image data-handle, must contain the desired user ID and image size.
 
 - `refresh: bool` - Whether to use the cached data or to fetch anew.
 
@@ -106,7 +106,7 @@ Get's the dimensions for the given image.
 
 #### Arguments
 
-- `handle: Discord.ImageHandle` - The image data.
+- `handle: Discord.ImageHandle` - The image data-handle.
 
 #### Returns
 
@@ -115,3 +115,21 @@ Get's the dimensions for the given image.
 **or**
 
 `Discord.Result` - The resulting error, if the command failed.
+
+### Get Data
+
+> `get_data(handle: Discord.ImageHandle) -> PoolByteArray | Discord.Result`
+
+Get's the image's byte-data.
+
+#### Arguments
+
+- `handle: Discord.ImageHandle` - The image data-handle.
+
+#### Returns
+
+- `PoolByteArray` - The raw byte data of the image, in the format `Image.FORMAT_RGBA8`.
+
+**or**
+
+- `Discord.Result` - The resulting error, if the command failed.
