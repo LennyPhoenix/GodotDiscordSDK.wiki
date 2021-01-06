@@ -86,7 +86,7 @@ Contains methods related to images.
 
 Prepares an image to later fetch data about it.
 
-**Arguments**
+#### Arguments
 
 - `handle: Discord.ImageHandle` - The image data, must contain the desired user ID and image size.
 
@@ -97,5 +97,3 @@ Prepares an image to later fetch data about it.
   `callback_method: String` - The callback method's name.
 
   `callback(result: Discord.Result, handle: Discord.ImageHandle)`
-
-**Returns**: `void`
