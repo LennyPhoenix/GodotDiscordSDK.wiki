@@ -71,38 +71,69 @@ Contains methods and events related to users.
 
 > `get_current_user(callback_target: Object, callback_method: String) -> void`
 
-Gets the current user, and returns it via a callback function:
-
-`callback(result: Discord.Result, user: Discord.User) -> void`
+Gets the current user, and returns it via a callback.
 
 Should only be called after the `current_user_update` signal is released.
+
+#### Arguments
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `callback(result: Discord.Result, user: Discord.User)`
 
 ### Get User
 
 > `get_user(user_id: int, callback_target: Object, callback_method: String) -> void`
 
-Gets the user of a given ID, and returns it via a callback function:
+Gets the user of a given ID, and returns it via a callback.
 
-`callback(result: Discord.Result, user: Discord.User) -> void`
+#### Arguments
+
+- `user_id: int` - The ID of the user to fetch.
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `callback(result: Discord.Result, user: Discord.User)`
 
 ### Get Current User Premium Type
 
 > `get_current_user_premium_type(callback_target: Object, callback_method: String) -> void`
 
-Gets the current user's premium type, and returns it via a callback function:
-
-`callback(result: Discord.Result, premium_type: Discord.PremiumType) -> void`
+Gets the current user's premium type, and returns it via a callback.
 
 Should only be called after the `current_user_update` signal is released.
+
+#### Arguments
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `callback(result: Discord.Result, premium_type: Discord.PremiumType)`
 
 ### Current User Has Flag
 
 > `current_user_has_flag(user_flag: Discord.UserFlag) -> bool | Discord.Result`
 
-Checks if the current user has the flag given, and returns a boolean.
-If this fails, it will instead return the result.
+Checks if the current user has the flag given.
 
 Should only be called after the `current_user_update` signal is released.
+
+#### Arguments
+
+- `user_flag: Discord.UserFlag` - The user flag to check for.
+
+#### Returns
+
+`bool` - Whether the user has the specified flag.
+
+**or**
+
+`Discord.Result` - The resulting error, if the command failed.
 
 ## Signals
 
