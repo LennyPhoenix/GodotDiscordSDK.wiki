@@ -1,12 +1,12 @@
-- Download [the discord_sdk](https://github.com/LennyPhoenix/Godot-Discord-SDK/tree/main/demo/discord_sdk) folder from [the demo project](https://github.com/LennyPhoenix/Godot-Discord-SDK/tree/main/demo), and place it anywhere in your project.
+- Download [the discord_sdk](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo/discord_sdk) folder from [the demo project](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo), and place it anywhere in your project.
 
-- [Compile](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Compiling) or [download (available as artefacts)](https://github.com/LennyPhoenix/Godot-Discord-SDK/actions) the Godot Discord SDK shared libraries, and the Discord Game SDK shared libraries (`lib/` of [Discord Game SDK (3.2.0)](https://dl-game-sdk.discordapp.net/3.2.0/discord_game_sdk.zip)).
+- [Compile](https://github.com/LennyPhoenix/GodotDiscordSDK/wiki/Compiling) or [download (available as artefacts)](https://github.com/LennyPhoenix/GodotDiscordSDK/actions) the Godot Discord SDK shared libraries, and the Discord Game SDK shared libraries (`lib/` of [Discord Game SDK (3.2.0)](https://dl-game-sdk.discordapp.net/3.2.0/discord_game_sdk.zip)).
 
-- Change the paths of [the `.gdnlib` file](https://github.com/LennyPhoenix/Godot-Discord-SDK/blob/main/demo/discord_sdk/discord_game_sdk.gdnlib) to match the shared libraries you downloaded earlier.
+- Change the paths of [the `.gdnlib` file](https://github.com/LennyPhoenix/GodotDiscordSDK/blob/main/demo/discord_sdk/discord_game_sdk.gdnlib) to match the shared libraries you downloaded earlier.
 
 - You can now access the classes from the `Discord` class in GDScript via preloaded constants.
 
-- For an example of the usage, view [the demo project](https://github.com/LennyPhoenix/Godot-Discord-SDK/tree/main/demo).
+- For an example of the usage, view [the demo project](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo).
 
 ## Quickstart
 

@@ -10,8 +10,8 @@ You can download the source code and compile yourself, or download the shared li
 
 ## Contents
 
-- [Installation](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Installation)
-- [Compiling](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Compiling)
-- [Core](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Core)
-- [Users](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Users)
-- [Images](https://github.com/LennyPhoenix/Godot-Discord-SDK/wiki/Images)
+- [Installation](https://github.com/LennyPhoenix/GodotDiscordSDK/wiki/Installation)
+- [Compiling](https://github.com/LennyPhoenix/GodotDiscordSDK/wiki/Compiling)
+- [Core](https://github.com/LennyPhoenix/GodotDiscordSDK/wiki/Core)
+- [Users](https://github.com/LennyPhoenix/GodotDiscordSDK/wiki/Users)
+- [Images](https://github.com/LennyPhoenix/GodotDiscordSDK/wiki/Images)
