@@ -6,6 +6,13 @@
   - [Properties](#properties)
     - [Start](#start)
     - [End](#end)
+- [Activity Assets](#activity-assets)
+  - [Description](#description-1)
+  - [Properties](#properties-1)
+    - [Large Image](#large-image)
+    - [Large Text](#large-text)
+    - [Small Image](#small-image)
+    - [Small Text](#small-text)
 
 # Activity Timestamps
 
@@ -34,3 +41,47 @@ Default: `0`
 The ending unix timestamp of the activity. Set to have a "remaining" timer.
 
 Default: `0`
+
+# Activity Assets
+
+> `Discord.ActivityAssets`
+
+Extends `Resource`.
+
+## Description
+
+Stores asset info for an activity.
+
+## Properties
+
+### Large Image
+
+> `large_image: String`
+
+The keyname of the large asset of an activity, limited to 127 characters.
+
+Default: `""`
+
+### Large Text
+
+> `large_text: String`
+
+The hover text for the large image of an activity, limited to 127 characters.
+
+Default: `""`
+
+### Small Image
+
+> `small_image: String`
+
+The keyname of the small asset of an activity, limited to 127 characters.
+
+Default: `""`
+
+### Small Text
+
+> `small_text: String`
+
+The hover text for the small image of an activity, limited to 127 characters.
+
+Default: `""`
