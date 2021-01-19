@@ -1,7 +1,28 @@
 # Contents
 
+- [Contents](#contents)
 - [User](#user)
+  - [Description](#description)
+  - [Properties](#properties)
+    - [ID](#id)
+    - [Username](#username)
+    - [Discriminator](#discriminator)
+    - [Avatar](#avatar)
+    - [Bot](#bot)
 - [User Manager](#user-manager)
+  - [Description](#description-1)
+  - [Methods](#methods)
+    - [Get Current User](#get-current-user)
+      - [Arguments](#arguments)
+    - [Get User](#get-user)
+      - [Arguments](#arguments-1)
+    - [Get Current User Premium Type](#get-current-user-premium-type)
+      - [Arguments](#arguments-2)
+    - [Current User Has Flag](#current-user-has-flag)
+      - [Arguments](#arguments-3)
+      - [Returns](#returns)
+  - [Signals](#signals)
+    - [Current User Update](#current-user-update)
 
 # User
 

@@ -1,3 +1,21 @@
+# Contents
+
+- [Contents](#contents)
+- [Core](#core)
+  - [Description](#description)
+  - [Methods](#methods)
+    - [Create](#create)
+      - [Arguments](#arguments)
+      - [Returns](#returns)
+    - [Run Callbacks](#run-callbacks)
+      - [Returns](#returns-1)
+    - [Get User Manager](#get-user-manager)
+      - [Returns](#returns-2)
+    - [Get Image Manager](#get-image-manager)
+      - [Returns](#returns-3)
+
+# Core
+
 > `Discord.Core`
 
 Extends `Reference`.

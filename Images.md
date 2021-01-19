@@ -1,8 +1,28 @@
 # Contents
 
+- [Contents](#contents)
 - [Image Dimensions](#image-dimensions)
+  - [Description](#description)
+  - [Properties](#properties)
+    - [Width](#width)
+    - [Height](#height)
 - [Image Handle](#image-handle)
+  - [Description](#description-1)
+  - [Properties](#properties-1)
+    - [Type](#type)
+    - [ID](#id)
+    - [Size](#size)
 - [Image Manager](#image-manager)
+  - [Description](#description-2)
+  - [Methods](#methods)
+    - [Fetch](#fetch)
+      - [Arguments](#arguments)
+    - [Get Dimensions](#get-dimensions)
+      - [Arguments](#arguments-1)
+      - [Returns](#returns)
+    - [Get Data](#get-data)
+      - [Arguments](#arguments-2)
+      - [Returns](#returns-1)
 
 # Image Dimensions
 
