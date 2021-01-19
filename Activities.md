@@ -13,6 +13,11 @@
     - [Large Text](#large-text)
     - [Small Image](#small-image)
     - [Small Text](#small-text)
+- [Party Size](#party-size)
+  - [Description](#description-2)
+  - [Properties](#properties-2)
+    - [Current Size](#current-size)
+    - [Max Size](#max-size)
 
 # Activity Timestamps
 
@@ -85,3 +90,31 @@ Default: `""`
 The hover text for the small image of an activity, limited to 127 characters.
 
 Default: `""`
+
+# Party Size
+
+> `Discord.PartySize`
+
+Extends `Resource`.
+
+## Description
+
+Stores info about the size of a party.
+
+## Properties
+
+### Current Size
+
+> `current_size: int`
+
+The current size of the party, a 32-bit integer.
+
+Default: `0`
+
+### Max Size
+
+> `max_size: int`
+
+The maximum size of the party, a 32-bit integer.
+
+Default: `0`
