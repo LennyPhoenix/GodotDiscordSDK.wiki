@@ -18,6 +18,12 @@
   - [Properties](#properties-2)
     - [Current Size](#current-size)
     - [Max Size](#max-size)
+- [Activity Party](#activity-party)
+  - [Description](#description-3)
+  - [Properties](#properties-3)
+    - [ID](#id)
+    - [Privacy](#privacy)
+    - [Size](#size)
 
 # Activity Timestamps
 
@@ -118,3 +124,40 @@ Default: `0`
 The maximum size of the party, a 32-bit integer.
 
 Default: `0`
+
+# Activity Party
+
+> `Discord.ActivityParty`
+
+Extends `Resource`.
+
+## Description
+
+Stores information about the activity party.
+
+## Properties
+
+### ID
+
+> `id: String`
+
+The unique part ID, limited to 127 characters.
+
+Default: `""`
+
+### Privacy
+
+> `privacy: Discord.ActivityPartyPrivacy`
+
+The privacy setting of the party.
+
+Default: `Discord.ActivityPartyPrivacy.PRIVATE`
+
+### Size
+
+> `size: Discord.PartySize`
+
+The size data for a party.
+
+Default: `new Discord.PartySize`
+*(Will appear as [empty] in the editor due to current limitations.)*
