@@ -40,7 +40,7 @@ Contains information about a User.
 
 > `id: int`
 
-The ID of the user.
+The unique identifier of the user.
 
 Default: `0`
 

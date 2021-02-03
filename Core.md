@@ -7,12 +7,15 @@
     - [Create](#create)
       - [Arguments](#arguments)
       - [Returns](#returns)
-    - [Run Callbacks](#run-callbacks)
+    - [Set Log Hook](#set-log-hook)
+      - [Arguments](#arguments-1)
       - [Returns](#returns-1)
-    - [Get User Manager](#get-user-manager)
+    - [Run Callbacks](#run-callbacks)
       - [Returns](#returns-2)
-    - [Get Image Manager](#get-image-manager)
+    - [Get User Manager](#get-user-manager)
       - [Returns](#returns-3)
+    - [Get Image Manager](#get-image-manager)
+      - [Returns](#returns-4)
 
 # Core
 
@@ -45,6 +48,26 @@ Initialises the Core.
 #### Returns
 
 `Discord.Result` - The result from the command.
+
+### Set Log Hook
+
+> `set_hook_log(min_level: Discord.LogLevel, hook_target: Object, hook_method: String) -> Discord.Result`
+
+Registers a logging callback method with the minimum level of message to receive.
+
+#### Arguments
+
+- `min_level: Discord.LogLevel` - The minimum logging level to output.
+
+- `hook_target: Object` - The hook target.
+
+  `hook_method: String` - The hook method's name.
+
+  `hook(level: int, message: String)`
+
+#### Returns
+
+`Discord.Result` - The result of the command, will always return `INVALID_COMMAND` if `Create` has not yet been called.
 
 ### Run Callbacks
 
