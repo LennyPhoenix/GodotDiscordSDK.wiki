@@ -184,7 +184,7 @@ Contains secret passwords for joining and spectating a game.
 
 > `match: String`
 
-A unique hash for the given match context, limited to 127 characters.
+A unique hash for the given match context, limited to 127 characters. `[Unused]`
 
 Default: `""`
 
