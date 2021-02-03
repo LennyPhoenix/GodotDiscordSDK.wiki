@@ -24,6 +24,12 @@
     - [ID](#id)
     - [Privacy](#privacy)
     - [Size](#size)
+- [Activity Secrets](#activity-secrets)
+  - [Description](#description-4)
+  - [Properties](#properties-4)
+    - [Match](#match)
+    - [Join](#join)
+    - [Spectate](#spectate)
 
 # Activity Timestamps
 
@@ -161,3 +167,41 @@ The size data for a party.
 
 Default: `new Discord.PartySize`
 *(Will appear as [empty] in the editor due to current limitations.)*
+
+# Activity Secrets
+
+> `Discord.ActivitySecrets`
+
+Extends `Resource`.
+
+## Description
+
+Contains secret passwords for joining and spectating a game.
+
+## Properties
+
+### Match
+
+> `match: String`
+
+A unique hash for the given match context, limited to 127 characters.
+
+Default: `""`
+
+### Join
+
+> `join: String`
+
+A unique hash for chat invites and Ask to Join, limited to 127 characters.
+Required for the Join or Ask To Join button to be visible.
+
+Default: `""`
+
+### Spectate
+
+> `spectate: String`
+
+A unique hash for spectating, limited to 127 characters.
+Required for the Spectate button to be visible.
+
+Default: `""`
