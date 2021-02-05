@@ -122,7 +122,7 @@ Prepares an image to later fetch data about it.
 
 > `get_dimensions(handle: Discord.ImageHandle) -> Discord.ImageDimensions | Discord.Result`
 
-Get's the dimensions for the given image.
+Get's the **original** dimensions for the given image, these will not necessarily match the dimensions of the image fetched with `get_data` so we recommend you use the `ImageHandle`'s `size` property.
 
 #### Arguments
 
