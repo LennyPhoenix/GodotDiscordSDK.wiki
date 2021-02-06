@@ -47,6 +47,8 @@
   - [Methods](#methods)
     - [Register Command](#register-command)
       - [Arguments](#arguments)
+    - [Update Activity](#update-activity)
+      - [Arguments](#arguments-1)
 
 # Activity Timestamps
 
@@ -336,3 +338,19 @@ On macOS, due to the way Discord registers executables, your game needs to be bu
 #### Arguments
 
 - `command: String` - The command to register.
+
+### Update Activity
+
+> `update_activity(activity: Discord.Activity, callback_target: Object, callback_method: String)`
+
+Updates the user's displayed activity, and returns the success via a callback.
+
+#### Arguments
+
+- `activity: Discord.Activity` - The new activity for the user.
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `callback(result: Discord.Result)`
