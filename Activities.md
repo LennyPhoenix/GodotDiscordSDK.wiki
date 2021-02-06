@@ -42,6 +42,11 @@
     - [Party](#party)
     - [Secrets](#secrets)
     - [Instance](#instance)
+- [ActivityManager](#activitymanager)
+  - [Description](#description-6)
+  - [Methods](#methods)
+    - [Register Command](#register-command)
+      - [Arguments](#arguments)
 
 # Activity Timestamps
 
@@ -307,3 +312,27 @@ Default: `new Discord.ActivitySecrets`
 Whether this activity is an instanced context, like a match. `[Unused]`
 
 Default: `false`
+
+# ActivityManager
+
+> `DisorderActivityManager`
+
+Extends `Reference`.
+
+## Description
+
+Contains methods and events related to activities.
+
+## Methods
+
+### Register Command
+
+> `register_command(command: String)`
+
+Registers a command by which Discord can launch your game. This might be a custom protocol, like `my-awesome-game://`, or a path to an executable. It also supports any launch parameters that may be needed, like `game.exe --full-screen --no-hax`.
+
+On macOS, due to the way Discord registers executables, your game needs to be bundled for this command to work. That means it should be a `.app`.
+
+#### Arguments
+
+- `command: String` - The command to register.
