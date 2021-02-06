@@ -30,6 +30,18 @@
     - [Match](#match)
     - [Join](#join)
     - [Spectate](#spectate)
+- [Activity](#activity)
+  - [Description](#description-5)
+  - [Properties](#properties-5)
+    - [Application ID](#application-id)
+    - [Name](#name)
+    - [State](#state)
+    - [Details](#details)
+    - [Timestamps](#timestamps)
+    - [Assets](#assets)
+    - [Party](#party)
+    - [Secrets](#secrets)
+    - [Instance](#instance)
 
 # Activity Timestamps
 
@@ -166,7 +178,7 @@ Default: `Discord.ActivityPartyPrivacy.PRIVATE`
 The size data for a party.
 
 Default: `new Discord.PartySize`
-*(Will appear as [empty] in the editor due to current limitations.)*
+*(Will appear as `[empty]` in the editor due to current limitations.)*
 
 # Activity Secrets
 
@@ -205,3 +217,93 @@ A unique hash for spectating, limited to 127 characters.
 Required for the Spectate button to be visible.
 
 Default: `""`
+
+# Activity
+
+> `Discord.Activity`
+
+Extends `Resource`.
+
+## Description
+
+Contains data for an activity to display on your Discord profile.
+
+## Properties
+
+### Application ID
+
+> `application_id: int`
+
+Your application identifier.
+This is a read-only field.
+
+Default: `0`
+
+### Name
+
+> `name: String`
+
+The name of the application, limited to 127 characters.
+This is a read-only field.
+
+Default: `""`
+
+### State
+
+> `state: String`
+
+The player's current party status, limited to 127 characters.
+
+Default: `""`
+
+### Details
+
+> `details: String`
+
+What the player is currently doing, limited to 127 characters.
+
+Default: `""`
+
+### Timestamps
+
+> `timestamps: Discord.ActivityTimestamps`
+
+Helps create elapsed/remaining timestamps on a player's activity.
+
+Default: `new Discord.ActivityTimestamps`
+*(Will appear as `[empty]` in the editor due to current limitations.)*
+
+### Assets
+
+> `assets: Discord.ActivityAssets`
+
+Assets to display on the player's activity.
+
+Default: `new Discord.ActivityAssets`
+*(Will appear as `[empty]` in the editor due to current limitations.)*
+
+### Party
+
+> `party: Discord.ActivityParty`
+
+Information about the player's party.
+
+Default: `new Discord.ActivityParty`
+*(Will appear as `[empty]` in the editor due to current limitations.)*
+
+### Secrets
+
+> `secrets: Discord.ActivitySecrets`
+
+Secret passwords for joining and spectating the player's game.
+
+Default: `new Discord.ActivitySecrets`
+*(Will appear as `[empty]` in the editor due to current limitations.)*
+
+### Instance
+
+> `instance: bool`
+
+Whether this activity is an instanced context, like a match. `[Unused]`
+
+Default: `false`
