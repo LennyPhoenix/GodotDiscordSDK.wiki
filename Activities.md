@@ -358,7 +358,7 @@ Used if you are distributing this SDK on Steam. Registers your game's Steam app 
 
 #### Arguments
 
-- `command: int` - Your game's Steam app id.
+- `steam_id: int` - Your game's Steam app id.
 
 ### Update Activity
 
