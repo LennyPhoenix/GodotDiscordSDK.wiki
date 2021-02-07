@@ -42,6 +42,7 @@
     - [Party](#party)
     - [Secrets](#secrets)
     - [Instance](#instance)
+    - [Supported Platforms](#supported-platforms)
 - [ActivityManager](#activitymanager)
   - [Description](#description-6)
   - [Methods](#methods)
@@ -314,6 +315,14 @@ Default: `new Discord.ActivitySecrets`
 Whether this activity is an instanced context, like a match. `[Unused]`
 
 Default: `false`
+
+### Supported Platforms
+
+> `supported_platforms: Discord.ActivitySupportedPlatformFlags`
+
+The supported platforms for the activity.
+
+Default: `Discord.ActivitySupportedPlatformFlags.DEFAULT`
 
 # ActivityManager
 
