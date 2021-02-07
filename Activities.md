@@ -48,8 +48,10 @@
   - [Methods](#methods)
     - [Register Command](#register-command)
       - [Arguments](#arguments)
-    - [Update Activity](#update-activity)
+    - [Register Steam](#register-steam)
       - [Arguments](#arguments-1)
+    - [Update Activity](#update-activity)
+      - [Arguments](#arguments-2)
 
 # Activity Timestamps
 
@@ -347,6 +349,16 @@ On macOS, due to the way Discord registers executables, your game needs to be bu
 #### Arguments
 
 - `command: String` - The command to register.
+
+### Register Steam
+
+> `register_steam(steam_id: int)`
+
+Used if you are distributing this SDK on Steam. Registers your game's Steam app id for the protocol `steam://run-game-id/<id>`.
+
+#### Arguments
+
+- `command: int` - Your game's Steam app id.
 
 ### Update Activity
 
