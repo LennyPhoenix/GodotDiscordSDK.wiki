@@ -22,7 +22,6 @@
   - [Description](#description-3)
   - [Properties](#properties-3)
     - [ID](#id)
-    - [Privacy](#privacy)
     - [Size](#size)
 - [Activity Secrets](#activity-secrets)
   - [Description](#description-4)
@@ -42,7 +41,6 @@
     - [Party](#party)
     - [Secrets](#secrets)
     - [Instance](#instance)
-    - [Supported Platforms](#supported-platforms)
 - [ActivityManager](#activitymanager)
   - [Description](#description-6)
   - [Methods](#methods)
@@ -52,6 +50,8 @@
       - [Arguments](#arguments-1)
     - [Update Activity](#update-activity)
       - [Arguments](#arguments-2)
+    - [Clear Activity](#clear-activity)
+      - [Arguments](#arguments-3)
 
 # Activity Timestamps
 
@@ -172,14 +172,6 @@ Stores information about the activity party.
 The unique part ID, limited to 127 characters.
 
 Default: `""`
-
-### Privacy
-
-> `privacy: Discord.ActivityPartyPrivacy`
-
-The privacy setting of the party.
-
-Default: `Discord.ActivityPartyPrivacy.PRIVATE`
 
 ### Size
 
@@ -318,14 +310,6 @@ Whether this activity is an instanced context, like a match. `[Unused]`
 
 Default: `false`
 
-### Supported Platforms
-
-> `supported_platforms: Discord.ActivitySupportedPlatformFlags`
-
-The supported platforms for the activity.
-
-Default: `Discord.ActivitySupportedPlatformFlags.DEFAULT`
-
 # ActivityManager
 
 > `DisorderActivityManager`
@@ -369,6 +353,20 @@ Updates the user's displayed activity, and returns the success via a callback.
 #### Arguments
 
 - `activity: Discord.Activity` - The new activity for the user.
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `callback(result: Discord.Result)`
+
+### Clear Activity
+
+> `clear_activity(callback_target: Object, callback_method: String)`
+
+Clears the user's current activity RPC.
+
+#### Arguments
 
 - `callback_target: Object` - The callback target.
 
