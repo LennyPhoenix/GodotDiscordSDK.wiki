@@ -52,6 +52,8 @@
       - [Arguments](#arguments-2)
     - [Clear Activity](#clear-activity)
       - [Arguments](#arguments-3)
+    - [Send Request Reply](#send-request-reply)
+      - [Arguments](#arguments-4)
 
 # Activity Timestamps
 
@@ -367,6 +369,24 @@ Updates the user's displayed activity, and returns the success via a callback.
 Clears the user's current activity RPC.
 
 #### Arguments
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `callback(result: Discord.Result)`
+
+### Send Request Reply
+
+> `send_request_reply(user_id: int, reply: Discord.ActivityJoinRequest, callback_target: Object, callback_method: String)`
+
+Sends a reply to an Ask to Join request.
+
+#### Arguments
+
+- `user_id: int` - The user id of the person who asked to join.
+
+- `reply: Discord.ActivityJoinRequest` - The response to send: `No`, `Yes`, or `Ignore`.
 
 - `callback_target: Object` - The callback target.
 
