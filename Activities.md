@@ -63,6 +63,8 @@
       - [Arguments](#arguments-7)
     - [Activity Spectate](#activity-spectate)
       - [Arguments](#arguments-8)
+    - [Activity Join Request](#activity-join-request)
+      - [Arguments](#arguments-9)
 
 # Activity Timestamps
 
@@ -460,3 +462,13 @@ Fires when a user accepts a spectate chat invite or clicks the Spectate button o
 #### Arguments
 
 - `spectate_secret: String` - The secret to join the user's game as a spectator.
+
+### Activity Join Request
+
+> `activity_join_request(user: Discord.User)`
+
+Fires when a user asks to join the current user's game.
+
+#### Arguments
+
+- `user: Discord.User` - The user asking to join.
