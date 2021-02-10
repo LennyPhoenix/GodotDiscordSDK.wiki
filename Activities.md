@@ -58,6 +58,9 @@
       - [Arguments](#arguments-5)
     - [Accept Invite](#accept-invite)
       - [Arguments](#arguments-6)
+  - [Signals](#signals)
+    - [Activity Join](#activity-join)
+      - [Arguments](#arguments-7)
 
 # Activity Timestamps
 
@@ -433,3 +436,15 @@ Accepts a game invitation from a given user ID.
   `callback_method: String` - The callback method's name.
 
   `accept_invite_callback(result: Discord.Result)`
+
+## Signals
+
+### Activity Join
+
+> `activity_join(join_secret: String)`
+
+Fires when a user accepts a game chat invite or receives confirmation from Asking to Join.
+
+#### Arguments
+
+- `join_secret: String` - The secret to join the user's game.
