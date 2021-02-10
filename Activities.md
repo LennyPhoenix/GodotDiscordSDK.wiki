@@ -54,6 +54,8 @@
       - [Arguments](#arguments-3)
     - [Send Request Reply](#send-request-reply)
       - [Arguments](#arguments-4)
+    - [Send Invite](#send-invite)
+      - [Arguments](#arguments-5)
 
 # Activity Timestamps
 
@@ -360,7 +362,7 @@ Updates the user's displayed activity, and returns the success via a callback.
 
   `callback_method: String` - The callback method's name.
 
-  `callback(result: Discord.Result)`
+  `update_activity_callback(result: Discord.Result)`
 
 ### Clear Activity
 
@@ -374,7 +376,7 @@ Clears the user's current activity RPC.
 
   `callback_method: String` - The callback method's name.
 
-  `callback(result: Discord.Result)`
+  `clear_activity_callback(result: Discord.Result)`
 
 ### Send Request Reply
 
@@ -384,7 +386,7 @@ Sends a reply to an Ask to Join request.
 
 #### Arguments
 
-- `user_id: int` - The user id of the person who asked to join.
+- `user_id: int` - The user ID of the person who asked to join.
 
 - `reply: Discord.ActivityJoinRequest` - The response to send: `No`, `Yes`, or `Ignore`.
 
@@ -392,4 +394,24 @@ Sends a reply to an Ask to Join request.
 
   `callback_method: String` - The callback method's name.
 
-  `callback(result: Discord.Result)`
+  `send_request_reply_callback(result: Discord.Result)`
+
+### Send Invite
+
+> `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, callback_target: Object, callback_method: String)`
+
+Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
+
+#### Arguments
+
+- `user_id: int` - The user ID of the person to invite.
+
+- `type: Discord.ActivityActionType` - This marks the invite as an invitation to join or spectate.
+
+- `content: String` - A message to send along with the invite.
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `send_invite_callback(result: Discord.Result)`

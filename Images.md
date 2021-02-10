@@ -116,7 +116,7 @@ Prepares an image to later fetch data about it.
 
   `callback_method: String` - The callback method's name.
 
-  `callback(result: Discord.Result, handle: Discord.ImageHandle)`
+  `fetch_callback(result: Discord.Result, handle: Discord.ImageHandle)`
 
 ### Get Dimensions
 

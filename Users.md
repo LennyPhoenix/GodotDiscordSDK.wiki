@@ -102,7 +102,7 @@ Should only be called after the `current_user_update` signal is released.
 
   `callback_method: String` - The callback method's name.
 
-  `callback(result: Discord.Result, user: Discord.User)`
+  `get_current_user_callback(result: Discord.Result, user: Discord.User)`
 
 ### Get User
 
@@ -118,7 +118,7 @@ Gets the user of a given ID, and returns it via a callback.
 
   `callback_method: String` - The callback method's name.
 
-  `callback(result: Discord.Result, user: Discord.User)`
+  `get_user_callback(result: Discord.Result, user: Discord.User)`
 
 ### Get Current User Premium Type
 
@@ -134,7 +134,7 @@ Should only be called after the `current_user_update` signal is released.
 
   `callback_method: String` - The callback method's name.
 
-  `callback(result: Discord.Result, premium_type: Discord.PremiumType)`
+  `get_current_user_premium_type_callback(result: Discord.Result, premium_type: Discord.PremiumType)`
 
 ### Current User Has Flag
 
