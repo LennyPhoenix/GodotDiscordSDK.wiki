@@ -61,6 +61,8 @@
   - [Signals](#signals)
     - [Activity Join](#activity-join)
       - [Arguments](#arguments-7)
+    - [Activity Spectate](#activity-spectate)
+      - [Arguments](#arguments-8)
 
 # Activity Timestamps
 
@@ -448,3 +450,13 @@ Fires when a user accepts a game chat invite or receives confirmation from Askin
 #### Arguments
 
 - `join_secret: String` - The secret to join the user's game.
+
+### Activity Spectate
+
+> `activity_spectate(spectate_secret: String)`
+
+Fires when a user accepts a spectate chat invite or clicks the Spectate button on a user's profile.
+
+#### Arguments
+
+- `spectate_secret: String` - The secret to join the user's game as a spectator.
