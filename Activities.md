@@ -65,6 +65,8 @@
       - [Arguments](#arguments-8)
     - [Activity Join Request](#activity-join-request)
       - [Arguments](#arguments-9)
+    - [Activity Invite](#activity-invite)
+      - [Arguments](#arguments-10)
 
 # Activity Timestamps
 
@@ -472,3 +474,17 @@ Fires when a user asks to join the current user's game.
 #### Arguments
 
 - `user: Discord.User` - The user asking to join.
+
+### Activity Invite
+
+> `activity_invite(type: Discord.ActivityActionType, user: Discord.User, activity: Discord.Activity)`
+
+Fires when the user receives a join or spectate invite.
+
+#### Arguments
+
+- `type: Discord.ActivityActionType` - Whether this invite is to join or spectate.
+
+- `user: Discord.User` - The user asking to join.
+
+- `activity: Discord.Activity` - The inviting user's current activity.
