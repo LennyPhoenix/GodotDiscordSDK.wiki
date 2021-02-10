@@ -56,6 +56,8 @@
       - [Arguments](#arguments-4)
     - [Send Invite](#send-invite)
       - [Arguments](#arguments-5)
+    - [Accept Invite](#accept-invite)
+      - [Arguments](#arguments-6)
 
 # Activity Timestamps
 
@@ -415,3 +417,19 @@ Sends a game invite to a given user. If you do not have a valid activity with al
   `callback_method: String` - The callback method's name.
 
   `send_invite_callback(result: Discord.Result)`
+
+### Accept Invite
+
+> `accept_invite(user_id: int, callback_target: Object, callback_method: String)`
+
+Accepts a game invitation from a given user ID.
+
+#### Arguments
+
+- `user_id: int` - The ID of the user who invited you.
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `accept_invite_callback(result: Discord.Result)`
