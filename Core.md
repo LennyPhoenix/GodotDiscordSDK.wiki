@@ -6,6 +6,7 @@
   - [Methods](#methods)
     - [Create](#create)
       - [Arguments](#arguments)
+      - [Optional Args](#optional-args)
       - [Returns](#returns)
     - [Set Log Hook](#set-log-hook)
       - [Arguments](#arguments-1)
@@ -31,7 +32,7 @@ The core of the SDK, controls all callbacks and managers.
 
 ### Create
 
-> `create(app_id: int, create_flags: Discord.CreateFlags) -> Discord.Result`
+> `create(app_id: int, create_flags: Discord.CreateFlags, [instance_id: int]) -> Discord.Result`
 
 Initialises the Core.
 
@@ -44,6 +45,12 @@ Initialises the Core.
   - `Discord.CreateFlags.DEFAULT` - Makes sure that Discord is currently running, and if not it will close the app, start Discord then reopen the application.
 
   - `Discord.CreateFlags.NO_REQUIRE_DISCORD` - Will return `Discord.Result.INTERNAL_ERROR` if Discord is not running.
+
+#### Optional Args
+
+- `instance_id: int` - The Discord client instance to use. Useful for [testing with multiple clients](https://discord.com/developers/docs/game-sdk/sdk-starter-guide#testing-locally-with-two-clients).
+
+  Default: `None`
 
 #### Returns
 
