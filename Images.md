@@ -16,13 +16,8 @@
   - [Description](#description-2)
   - [Methods](#methods)
     - [Fetch](#fetch)
-      - [Arguments](#arguments)
     - [Get Dimensions](#get-dimensions)
-      - [Arguments](#arguments-1)
-      - [Returns](#returns)
     - [Get Data](#get-data)
-      - [Arguments](#arguments-2)
-      - [Returns](#returns-1)
 
 # Image Dimensions
 

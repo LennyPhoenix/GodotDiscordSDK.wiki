@@ -5,18 +5,10 @@
   - [Description](#description)
   - [Methods](#methods)
     - [Create](#create)
-      - [Arguments](#arguments)
-      - [Optional Args](#optional-args)
-      - [Returns](#returns)
     - [Set Log Hook](#set-log-hook)
-      - [Arguments](#arguments-1)
-      - [Returns](#returns-1)
     - [Run Callbacks](#run-callbacks)
-      - [Returns](#returns-2)
     - [Get User Manager](#get-user-manager)
-      - [Returns](#returns-3)
     - [Get Image Manager](#get-image-manager)
-      - [Returns](#returns-4)
 
 # Core
 
