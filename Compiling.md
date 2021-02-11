@@ -42,4 +42,4 @@
 
   **NOTE**: The output directory for the compiled binaries can be changed by passing the `target_path` parameter in `scons`, e.g `scons platform=windows bits=64 target_path=project/bin`
 
-- These may now be used in a GDNative library in your godot project. See [the demo project](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo) for an example and [Installation](https://github.com/LennyPhoenix/GodotDiscordSDK/wiki/Installation) for more details.
+- These may now be used in a GDNative library in your godot project. See [the demo project](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo) for an example and [Installation](Installation) for more details.
