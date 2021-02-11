@@ -1,6 +1,5 @@
 # Contents
 
-- [Contents](#contents)
 - [Image Dimensions](#image-dimensions)
   - [Description](#description)
   - [Properties](#properties)
@@ -19,17 +18,17 @@
     - [Get Dimensions](#get-dimensions)
     - [Get Data](#get-data)
 
-# Image Dimensions
+# **Image Dimensions**
 
 > `Discord.ImageDimensions`
 
 Extends `Resource`.
 
-## Description
+## **Description**
 
 Stores the dimensions of an image.
 
-## Properties
+## **Properties**
 
 ### Width
 
@@ -39,6 +38,8 @@ The width of the image, an unsigned 32-bit integer.
 
 Default: `0`
 
+---
+
 ### Height
 
 > `height: int`
@@ -47,17 +48,17 @@ The height of the image, an unsigned 32-bit integer.
 
 Default: `0`
 
-# Image Handle
+# **Image Handle**
 
 > `Discord.ImageHandle`
 
 Extends `Resource`.
 
-## Description
+## **Description**
 
 Contains image data.
 
-## Properties
+## **Properties**
 
 ### Type
 
@@ -67,6 +68,8 @@ The type of the image.
 
 Default: `Discord.ImageType.USER`
 
+---
+
 ### ID
 
 > `id: int`
@@ -74,6 +77,8 @@ Default: `Discord.ImageType.USER`
 The ID of the image, or the User ID of the user's avatar if `type` is `USER`.
 
 Default: `0`
+
+---
 
 ### Size
 
@@ -83,17 +88,17 @@ The size of the image, an unsigned 32-bit integer.
 
 Default: `0`
 
-# Image Manager
+# **Image Manager**
 
 > `Discord.ImageManager`
 
 Extends `Reference`.
 
-## Description
+## **Description**
 
 Contains methods related to images.
 
-## Methods
+## **Methods**
 
 ### Fetch
 
@@ -113,6 +118,8 @@ Prepares an image to later fetch data about it.
 
   `fetch_callback(result: Discord.Result, handle: Discord.ImageHandle)`
 
+---
+
 ### Get Dimensions
 
 > `get_dimensions(handle: Discord.ImageHandle) -> Discord.ImageDimensions | Discord.Result`
@@ -130,6 +137,8 @@ Get's the **original** dimensions for the given image, these will not necessaril
 **or**
 
 `Discord.Result` - The resulting error, if the command failed.
+
+---
 
 ### Get Data
 
