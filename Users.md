@@ -1,5 +1,6 @@
 # Contents
 
+- [Contents](#contents)
 - [User](#user)
   - [Description](#description)
   - [Properties](#properties)
@@ -18,17 +19,17 @@
   - [Signals](#signals)
     - [Current User Update](#current-user-update)
 
-# **User**
+# User
 
 > `Discord.User`
 
 Extends `Resource`.
 
-## **Description**
+## Description
 
 Contains information about a User.
 
-## **Properties**
+## Properties
 
 ### ID
 
@@ -38,8 +39,6 @@ The unique identifier of the user.
 
 Default: `0`
 
----
-
 ### Username
 
 > `username: String`
@@ -47,8 +46,6 @@ Default: `0`
 The username of the user, limited to 255 characters.
 
 Default: `""`
-
----
 
 ### Discriminator
 
@@ -58,8 +55,6 @@ The user's unique tag, limited to 7 characters, but should only ever be 4 charac
 
 Default: `""`
 
----
-
 ### Avatar
 
 > `avatar: String`
@@ -67,8 +62,6 @@ Default: `""`
 The hash of the user's avatar, limited to 127 characters.
 
 Default: `""`
-
----
 
 ### Bot
 
@@ -78,17 +71,17 @@ Whether the user is a bot user or not.
 
 Default: `false`
 
-# **User Manager**
+# User Manager
 
 > `Discord.UserManager`
 
 Extends `Reference`.
 
-## **Description**
+## Description
 
 Contains methods and events related to users.
 
-## **Methods**
+## Methods
 
 ### Get Current User
 
@@ -106,8 +99,6 @@ Should only be called after the `current_user_update` signal is released.
 
   `get_current_user_callback(result: Discord.Result, user: Discord.User)`
 
----
-
 ### Get User
 
 > `get_user(user_id: int, callback_target: Object, callback_method: String) -> void`
@@ -124,8 +115,6 @@ Gets the user of a given ID, and returns it via a callback.
 
   `get_user_callback(result: Discord.Result, user: Discord.User)`
 
----
-
 ### Get Current User Premium Type
 
 > `get_current_user_premium_type(callback_target: Object, callback_method: String) -> void`
@@ -141,8 +130,6 @@ Should only be called after the `current_user_update` signal is released.
   `callback_method: String` - The callback method's name.
 
   `get_current_user_premium_type_callback(result: Discord.Result, premium_type: Discord.PremiumType)`
-
----
 
 ### Current User Has Flag
 
@@ -164,7 +151,7 @@ Should only be called after the `current_user_update` signal is released.
 
 `Discord.Result` - The resulting error, if the command failed.
 
-## **Signals**
+## Signals
 
 ### Current User Update
 

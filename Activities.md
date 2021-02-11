@@ -1,5 +1,6 @@
 # Contents
 
+- [Contents](#contents)
 - [Activity Timestamps](#activity-timestamps)
   - [Description](#description)
   - [Properties](#properties)
@@ -56,17 +57,17 @@
     - [Activity Join Request](#activity-join-request)
     - [Activity Invite](#activity-invite)
 
-# **Activity Timestamps**
+# Activity Timestamps
 
 > `Discord.ActivityTimestamps`
 
 Extends `Resource`.
 
-## **Description**
+## Description
 
 Stores timestamp info for an activity.
 
-## **Properties**
+## Properties
 
 ### Start
 
@@ -76,8 +77,6 @@ The starting unix timestamp of the activity. Set to have an "elapsed" timer.
 
 Default: `0`
 
----
-
 ### End
 
 > `end: int`
@@ -86,17 +85,17 @@ The ending unix timestamp of the activity. Set to have a "remaining" timer.
 
 Default: `0`
 
-# **Activity Assets**
+# Activity Assets
 
 > `Discord.ActivityAssets`
 
 Extends `Resource`.
 
-## **Description**
+## Description
 
 Stores asset info for an activity.
 
-## **Properties**
+## Properties
 
 ### Large Image
 
@@ -106,8 +105,6 @@ The keyname of the large asset of an activity, limited to 127 characters.
 
 Default: `""`
 
----
-
 ### Large Text
 
 > `large_text: String`
@@ -115,8 +112,6 @@ Default: `""`
 The hover text for the large image of an activity, limited to 127 characters.
 
 Default: `""`
-
----
 
 ### Small Image
 
@@ -126,8 +121,6 @@ The keyname of the small asset of an activity, limited to 127 characters.
 
 Default: `""`
 
----
-
 ### Small Text
 
 > `small_text: String`
@@ -136,17 +129,17 @@ The hover text for the small image of an activity, limited to 127 characters.
 
 Default: `""`
 
-# **Party Size**
+# Party Size
 
 > `Discord.PartySize`
 
 Extends `Resource`.
 
-## **Description**
+## Description
 
 Stores info about the size of a party.
 
-## **Properties**
+## Properties
 
 ### Current Size
 
@@ -156,8 +149,6 @@ The current size of the party, a 32-bit integer.
 
 Default: `0`
 
----
-
 ### Max Size
 
 > `max_size: int`
@@ -166,17 +157,17 @@ The maximum size of the party, a 32-bit integer.
 
 Default: `0`
 
-# **Activity Party**
+# Activity Party
 
 > `Discord.ActivityParty`
 
 Extends `Resource`.
 
-## **Description**
+## Description
 
 Stores information about the activity party.
 
-## **Properties**
+## Properties
 
 ### ID
 
@@ -185,8 +176,6 @@ Stores information about the activity party.
 The unique part ID, limited to 127 characters.
 
 Default: `""`
-
----
 
 ### Size
 
@@ -197,17 +186,17 @@ The size data for a party.
 Default: `new Discord.PartySize`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
 
-# **Activity Secrets**
+# Activity Secrets
 
 > `Discord.ActivitySecrets`
 
 Extends `Resource`.
 
-## **Description**
+## Description
 
 Contains secret passwords for joining and spectating a game.
 
-## **Properties**
+## Properties
 
 ### Match
 
@@ -216,8 +205,6 @@ Contains secret passwords for joining and spectating a game.
 A unique hash for the given match context, limited to 127 characters. `[Unused]`
 
 Default: `""`
-
----
 
 ### Join
 
@@ -228,8 +215,6 @@ Required for the Join or Ask To Join button to be visible.
 
 Default: `""`
 
----
-
 ### Spectate
 
 > `spectate: String`
@@ -239,17 +224,17 @@ Required for the Spectate button to be visible.
 
 Default: `""`
 
-# **Activity**
+# Activity
 
 > `Discord.Activity`
 
 Extends `Resource`.
 
-## **Description**
+## Description
 
 Contains data for an activity to display on your Discord profile.
 
-## **Properties**
+## Properties
 
 ### Application ID
 
@@ -260,8 +245,6 @@ This is a read-only field.
 
 Default: `0`
 
----
-
 ### Name
 
 > `name: String`
@@ -271,8 +254,6 @@ This is a read-only field.
 
 Default: `""`
 
----
-
 ### State
 
 > `state: String`
@@ -281,8 +262,6 @@ The player's current party status, limited to 127 characters.
 
 Default: `""`
 
----
-
 ### Details
 
 > `details: String`
@@ -290,8 +269,6 @@ Default: `""`
 What the player is currently doing, limited to 127 characters.
 
 Default: `""`
-
----
 
 ### Timestamps
 
@@ -302,8 +279,6 @@ Helps create elapsed/remaining timestamps on a player's activity.
 Default: `new Discord.ActivityTimestamps`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
 
----
-
 ### Assets
 
 > `assets: Discord.ActivityAssets`
@@ -312,8 +287,6 @@ Assets to display on the player's activity.
 
 Default: `new Discord.ActivityAssets`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
-
----
 
 ### Party
 
@@ -324,8 +297,6 @@ Information about the player's party.
 Default: `new Discord.ActivityParty`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
 
----
-
 ### Secrets
 
 > `secrets: Discord.ActivitySecrets`
@@ -335,8 +306,6 @@ Secret passwords for joining and spectating the player's game.
 Default: `new Discord.ActivitySecrets`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
 
----
-
 ### Instance
 
 > `instance: bool`
@@ -345,17 +314,17 @@ Whether this activity is an instanced context, like a match. `[Unused]`
 
 Default: `false`
 
-# **ActivityManager**
+# ActivityManager
 
 > `DisorderActivityManager`
 
 Extends `Reference`.
 
-## **Description**
+## Description
 
 Contains methods and events related to activities.
 
-## **Methods**
+## Methods
 
 ### Register Command
 
@@ -369,8 +338,6 @@ On macOS, due to the way Discord registers executables, your game needs to be bu
 
 - `command: String` - The command to register.
 
----
-
 ### Register Steam
 
 > `register_steam(steam_id: int)`
@@ -380,8 +347,6 @@ Used if you are distributing this SDK on Steam. Registers your game's Steam app 
 #### Arguments
 
 - `steam_id: int` - Your game's Steam app id.
-
----
 
 ### Update Activity
 
@@ -399,8 +364,6 @@ Updates the user's displayed activity, and returns the success via a callback.
 
   `update_activity_callback(result: Discord.Result)`
 
----
-
 ### Clear Activity
 
 > `clear_activity(callback_target: Object, callback_method: String)`
@@ -414,8 +377,6 @@ Clears the user's current activity RPC.
   `callback_method: String` - The callback method's name.
 
   `clear_activity_callback(result: Discord.Result)`
-
----
 
 ### Send Request Reply
 
@@ -434,8 +395,6 @@ Sends a reply to an Ask to Join request.
   `callback_method: String` - The callback method's name.
 
   `send_request_reply_callback(result: Discord.Result)`
-
----
 
 ### Send Invite
 
@@ -457,8 +416,6 @@ Sends a game invite to a given user. If you do not have a valid activity with al
 
   `send_invite_callback(result: Discord.Result)`
 
----
-
 ### Accept Invite
 
 > `accept_invite(user_id: int, callback_target: Object, callback_method: String)`
@@ -475,7 +432,7 @@ Accepts a game invitation from a given user ID.
 
   `accept_invite_callback(result: Discord.Result)`
 
-## **Signals**
+## Signals
 
 ### Activity Join
 
@@ -487,8 +444,6 @@ Fires when a user accepts a game chat invite or receives confirmation from Askin
 
 - `join_secret: String` - The secret to join the user's game.
 
----
-
 ### Activity Spectate
 
 > `activity_spectate(spectate_secret: String)`
@@ -499,8 +454,6 @@ Fires when a user accepts a spectate chat invite or clicks the Spectate button o
 
 - `spectate_secret: String` - The secret to join the user's game as a spectator.
 
----
-
 ### Activity Join Request
 
 > `activity_join_request(user: Discord.User)`
@@ -510,8 +463,6 @@ Fires when a user asks to join the current user's game.
 #### Arguments
 
 - `user: Discord.User` - The user asking to join.
-
----
 
 ### Activity Invite
 

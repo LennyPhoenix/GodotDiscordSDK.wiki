@@ -1,5 +1,6 @@
 # Contents
 
+- [Contents](#contents)
 - [Core](#core)
   - [Description](#description)
   - [Methods](#methods)
@@ -9,17 +10,17 @@
     - [Get User Manager](#get-user-manager)
     - [Get Image Manager](#get-image-manager)
 
-# **Core**
+# Core
 
 > `Discord.Core`
 
 Extends `Reference`.
 
-## **Description**
+## Description
 
 The core of the SDK, controls all callbacks and managers.
 
-## **Methods**
+## Methods
 
 ### Create
 
@@ -47,8 +48,6 @@ Initialises the Core.
 
 `Discord.Result` - The result from the command.
 
----
-
 ### Set Log Hook
 
 > `set_hook_log(min_level: Discord.LogLevel, hook_target: Object, hook_method: String) -> Discord.Result`
@@ -69,8 +68,6 @@ Registers a logging callback method with the minimum level of message to receive
 
 `Discord.Result` - The result of the command, will always return `INVALID_COMMAND` if `Create` has not yet been called.
 
----
-
 ### Run Callbacks
 
 > `run_callbacks() -> Discord.Result`
@@ -80,8 +77,6 @@ Runs any callbacks, it is recommended to put this in `_process`.
 #### Returns
 
 `Discord.Result` - The result of the command, will always return `INVALID_COMMAND` if `Create` has not yet been called.
-
----
 
 ### Get User Manager
 
@@ -96,8 +91,6 @@ Gets the User Manager for this Discord instance.
 **or**
 
 `Discord.Result` - Will always return `Discord.Result.INVALID_COMMAND` if `Create` has not yet been called.
-
----
 
 ### Get Image Manager
 
