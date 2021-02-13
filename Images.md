@@ -97,15 +97,18 @@ Contains methods related to images.
 
 ### Fetch
 
-> `fetch(handle: Discord.ImageHandle, refresh: bool, callback_target: Object, callback_method: String) -> void`
+> `fetch(handle: Discord.ImageHandle, refresh: bool, [callback_target: Object, callback_method: String]) -> void`
 
 Prepares an image to later fetch data about it.
+Has a corresponding signal [`fetch_callback`](#fetch-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `handle: Discord.ImageHandle` - The image data-handle, must contain the desired user ID and image size.
 
 - `refresh: bool` - Whether to use the cached data or to fetch anew.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -148,3 +151,17 @@ Get's the image's byte-data.
 **or**
 
 - `Discord.Result` - The resulting error, if the command failed.
+
+## Signals
+
+### Fetch Callback
+
+> `fetch_callbacks(result: Discord.Result, handle: Discord.ImageHandle)`
+
+Alternative to the object & method args of [`fetch`](#fetch).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the function.
+
+- `handle: Discord.ImageHandle` - The resulting fetched image handle.
