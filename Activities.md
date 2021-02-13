@@ -328,7 +328,7 @@ Contains methods and events related to activities.
 
 ### Register Command
 
-> `register_command(command: String)`
+> `register_command(command: String) -> Discord.Result`
 
 Registers a command by which Discord can launch your game. This might be a custom protocol, like `my-awesome-game://`, or a path to an executable. It also supports any launch parameters that may be needed, like `game.exe --full-screen --no-hax`.
 
@@ -338,15 +338,23 @@ On macOS, due to the way Discord registers executables, your game needs to be bu
 
 - `command: String` - The command to register.
 
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
 ### Register Steam
 
-> `register_steam(steam_id: int)`
+> `register_steam(steam_id: int) -> Discord.Result`
 
 Used if you are distributing this SDK on Steam. Registers your game's Steam app id for the protocol `steam://run-game-id/<id>`.
 
 #### Arguments
 
 - `steam_id: int` - Your game's Steam app id.
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
 
 ### Update Activity
 
