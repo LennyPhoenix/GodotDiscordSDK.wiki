@@ -66,7 +66,7 @@ Has a corresponding signal [`log_hook`](#log-hook) that can be used instead of t
 
   `hook_method: String` - The hook method's name.
 
-  `log_hook(level: int, message: String)`
+  `log_hook(level: Discord.Result, message: String)`
 
 #### Returns
 
@@ -114,12 +114,12 @@ Gets the Image Manager for this Discord instance.
 
 ### Log Hook
 
-> `log_hook(level: int, message: String)`
+> `log_hook(level: Discord.Result, message: String)`
 
 Alternative to the object & method args of [`set_log_hook`](#set-log-hook).
 
 #### Arguments
 
-- `level: int` - The level of the log event. In the form of a `Discord.LogLevel`.
+- `level: Discord.Result` - The level of the log event.
 
 - `message: String` - The log message.
