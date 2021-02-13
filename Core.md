@@ -50,19 +50,23 @@ Initialises the Core.
 
 ### Set Log Hook
 
-> `set_hook_log(min_level: Discord.LogLevel, hook_target: Object, hook_method: String) -> Discord.Result`
+> `set_hook_log(min_level: Discord.LogLevel, [hook_target: Object, hook_method: String]) -> Discord.Result`
 
 Registers a logging callback method with the minimum level of message to receive.
+Has a corresponding signal [`log_hook`](#log-hook) that can be used instead of the optional target & method args.
+**This function must be run for the signal to work!**
 
 #### Arguments
 
 - `min_level: Discord.LogLevel` - The minimum logging level to output.
 
+#### Optional Args
+
 - `hook_target: Object` - The hook target.
 
   `hook_method: String` - The hook method's name.
 
-  `hook(level: int, message: String)`
+  `log_hook(level: int, message: String)`
 
 #### Returns
 
@@ -105,3 +109,17 @@ Gets the Image Manager for this Discord instance.
 **or**
 
 `Discord.Result` - Will always return `Discord.Result.INVALID_COMMAND` if `Create` has not yet been called.
+
+## Signals
+
+### Log Hook
+
+> `log_hook(level: int, message: String)`
+
+Alternative to the object & method args of [`set_log_hook`](#set-log-hook).
+
+#### Arguments
+
+- `level: int` - The level of the log event. In the form of a `Discord.LogLevel`.
+
+- `message: String` - The log message.
