@@ -66,7 +66,7 @@ Has a corresponding signal [`log_hook`](#log-hook) that can be used instead of t
 
   `hook_method: String` - The hook method's name.
 
-  `log_hook(level: Discord.Result, message: String)`
+  `log_hook(level: Discord.LogLevel, message: String)`
 
 #### Returns
 
@@ -120,6 +120,6 @@ Alternative to the object & method args of [`set_log_hook`](#set-log-hook).
 
 #### Arguments
 
-- `level: Discord.Result` - The level of the log event.
+- `level: Discord.LogLevel` - The level of the log event.
 
 - `message: String` - The log message.
