@@ -102,13 +102,16 @@ Should only be called after the `current_user_update` signal is released.
 
 ### Get User
 
-> `get_user(user_id: int, callback_target: Object, callback_method: String) -> void`
+> `get_user(user_id: int, [callback_target: Object, callback_method: String]) -> void`
 
 Gets the user of a given ID, and returns it via a callback.
+Has a corresponding signal [`get_user_callback`](#get-user-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `user_id: int` - The ID of the user to fetch.
+
+### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -171,3 +174,15 @@ Alternative to the object & method args of [`get_current_user`](#get-current-use
 - `result: Discord.Result` - The result of the command.
 
 - `user: Discord.User` - The current user data.
+
+### Get User Callback
+
+> `get_user_callback(result: Discord.Result, user: Discord.User)`
+
+Alternative to the object & method args of [`get_user`](#get-user).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `user: Discord.User` - The fetched user data.
