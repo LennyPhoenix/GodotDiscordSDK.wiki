@@ -121,13 +121,14 @@ Has a corresponding signal [`get_user_callback`](#get-user-callback) that can be
 
 ### Get Current User Premium Type
 
-> `get_current_user_premium_type(callback_target: Object, callback_method: String) -> void`
+> `get_current_user_premium_type([callback_target: Object, callback_method: String]) -> void`
 
 Gets the current user's premium type, and returns it via a callback.
+Has a corresponding signal [`get_current_user_premium_type_callback`](#get-current-user-premium-type-callback) that can be used instead of the optional target & method args.
 
 Should only be called after the `current_user_update` signal is released.
 
-#### Arguments
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -186,3 +187,15 @@ Alternative to the object & method args of [`get_user`](#get-user).
 - `result: Discord.Result` - The result of the command.
 
 - `user: Discord.User` - The fetched user data.
+
+### Get Current User Premium Type Callback
+
+> `get_current_user_premium_type_callback(result: Discord.Result, premium_type: Discord.PremiumType)`
+
+Alternative to the object & method args of [`get_current_user_premium_type`](#get-current-user-premium-type).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `premium_type: Discord.PremiumType` - The premium type of the current user.
