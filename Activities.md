@@ -358,7 +358,7 @@ Used if you are distributing this SDK on Steam. Registers your game's Steam app 
 
 ### Update Activity
 
-> `update_activity(activity: Discord.Activity, callback_target: Object, callback_method: String)`
+> `update_activity(activity: Discord.Activity, callback_target: Object, callback_method: String) -> void`
 
 Updates the user's displayed activity, and returns the success via a callback.
 
@@ -374,7 +374,7 @@ Updates the user's displayed activity, and returns the success via a callback.
 
 ### Clear Activity
 
-> `clear_activity(callback_target: Object, callback_method: String)`
+> `clear_activity(callback_target: Object, callback_method: String) -> void`
 
 Clears the user's current activity RPC.
 
@@ -388,7 +388,7 @@ Clears the user's current activity RPC.
 
 ### Send Request Reply
 
-> `send_request_reply(user_id: int, reply: Discord.ActivityJoinRequest, callback_target: Object, callback_method: String)`
+> `send_request_reply(user_id: int, reply: Discord.ActivityJoinRequest, callback_target: Object, callback_method: String) -> void`
 
 Sends a reply to an Ask to Join request.
 
@@ -406,7 +406,7 @@ Sends a reply to an Ask to Join request.
 
 ### Send Invite
 
-> `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, callback_target: Object, callback_method: String)`
+> `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, callback_target: Object, callback_method: String) -> void`
 
 Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
 
@@ -426,7 +426,7 @@ Sends a game invite to a given user. If you do not have a valid activity with al
 
 ### Accept Invite
 
-> `accept_invite(user_id: int, callback_target: Object, callback_method: String)`
+> `accept_invite(user_id: int, callback_target: Object, callback_method: String) -> void`
 
 Accepts a game invitation from a given user ID.
 
