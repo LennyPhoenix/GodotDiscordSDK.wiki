@@ -85,13 +85,14 @@ Contains methods and events related to users.
 
 ### Get Current User
 
-> `get_current_user(callback_target: Object, callback_method: String) -> void`
+> `get_current_user([callback_target: Object, callback_method: String]) -> void`
 
 Gets the current user, and returns it via a callback.
+Has a corresponding signal [`get_current_user_callback`](#get-current-user-callback) that can be used instead of the optional target & method args.
 
 Should only be called after the `current_user_update` signal is released.
 
-#### Arguments
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -158,3 +159,15 @@ Should only be called after the `current_user_update` signal is released.
 > `current_user_update()`
 
 Called when the user has updated their information, or when the user is first fetched.
+
+### Get Current User Callback
+
+> `get_current_user_callback(result: Discord.Result, user: Discord.User)`
+
+Alternative to the object & method args of [`get_current_user`](#get-current-user).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `user: Discord.User` - The current user data.

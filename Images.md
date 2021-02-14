@@ -162,6 +162,6 @@ Alternative to the object & method args of [`fetch`](#fetch).
 
 #### Arguments
 
-- `result: Discord.Result` - The result of the function.
+- `result: Discord.Result` - The result of the command.
 
 - `handle: Discord.ImageHandle` - The resulting fetched image handle.
