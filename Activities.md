@@ -384,15 +384,18 @@ Has a corresponding signal [`clear_activity_callback`](#clear-activity-callback)
 
 ### Send Request Reply
 
-> `send_request_reply(user_id: int, reply: Discord.ActivityJoinRequest, callback_target: Object, callback_method: String)`
+> `send_request_reply(user_id: int, reply: Discord.ActivityJoinRequest, [callback_target: Object, callback_method: String])`
 
 Sends a reply to an Ask to Join request.
+Has a corresponding signal [`send_request_reply_callback`](#send-request-reply-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `user_id: int` - The user ID of the person who asked to join.
 
 - `reply: Discord.ActivityJoinRequest` - The response to send: `No`, `Yes`, or `Ignore`.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -499,6 +502,16 @@ Alternative to the object & method args of [`update_activity`](#update-activity)
 > `clear_activity_callback(result: Discord.Result)`
 
 Alternative to the object & method args of [`clear_activity`](#clear-activity).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Send Request Reply Callback
+
+> `send_request_reply_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`send_request_reply`](#send-request-reply).
 
 #### Arguments
 
