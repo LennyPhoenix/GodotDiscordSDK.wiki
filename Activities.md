@@ -369,11 +369,12 @@ Has a corresponding signal [`update_activity_callback`](#update-activity-callbac
 
 ### Clear Activity
 
-> `clear_activity(callback_target: Object, callback_method: String)`
+> `clear_activity([callback_target: Object, callback_method: String])`
 
 Clears the user's current activity RPC.
+Has a corresponding signal [`clear_activity_callback`](#clear-activity-callback) that can be used instead of the optional target & method args.
 
-#### Arguments
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -488,6 +489,16 @@ Fires when the user receives a join or spectate invite.
 > `update_activity_callback(result: Discord.Result)`
 
 Alternative to the object & method args of [`update_activity`](#update-activity).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Clear Activity Callback
+
+> `clear_activity_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`clear_activity`](#clear-activity).
 
 #### Arguments
 
