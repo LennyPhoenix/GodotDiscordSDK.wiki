@@ -350,13 +350,16 @@ Used if you are distributing this SDK on Steam. Registers your game's Steam app 
 
 ### Update Activity
 
-> `update_activity(activity: Discord.Activity, callback_target: Object, callback_method: String)`
+> `update_activity(activity: Discord.Activity, [callback_target: Object, callback_method: String])`
 
 Updates the user's displayed activity, and returns the success via a callback.
+Has a corresponding signal [`update_activity_callback`](#update-activity-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `activity: Discord.Activity` - The new activity for the user.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -477,3 +480,15 @@ Fires when the user receives a join or spectate invite.
 - `user: Discord.User` - The user asking to join.
 
 - `activity: Discord.Activity` - The inviting user's current activity.
+
+## Signals
+
+### Update Activity Callback
+
+> `update_activity_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`update_activity`](#update-activity).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
