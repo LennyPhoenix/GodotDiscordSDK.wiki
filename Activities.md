@@ -405,9 +405,10 @@ Has a corresponding signal [`send_request_reply_callback`](#send-request-reply-c
 
 ### Send Invite
 
-> `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, callback_target: Object, callback_method: String)`
+> `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, [callback_target: Object, callback_method: String])`
 
 Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
+Has a corresponding signal [`send_invite__callback`](#send-invite-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
@@ -416,6 +417,8 @@ Sends a game invite to a given user. If you do not have a valid activity with al
 - `type: Discord.ActivityActionType` - This marks the invite as an invitation to join or spectate.
 
 - `content: String` - A message to send along with the invite.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -512,6 +515,16 @@ Alternative to the object & method args of [`clear_activity`](#clear-activity).
 > `send_request_reply_callback(result: Discord.Result)`
 
 Alternative to the object & method args of [`send_request_reply`](#send-request-reply).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Send Invite Callback
+
+> `send_invite_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`send_invite`](#send-invite).
 
 #### Arguments
 
