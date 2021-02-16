@@ -428,13 +428,16 @@ Has a corresponding signal [`send_invite__callback`](#send-invite-callback) that
 
 ### Accept Invite
 
-> `accept_invite(user_id: int, callback_target: Object, callback_method: String)`
+> `accept_invite(user_id: int, [callback_target: Object, callback_method: String])`
 
 Accepts a game invitation from a given user ID.
+Has a corresponding signal [`accept_invite__callback`](#accept-invite-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `user_id: int` - The ID of the user who invited you.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -525,6 +528,16 @@ Alternative to the object & method args of [`send_request_reply`](#send-request-
 > `send_invite_callback(result: Discord.Result)`
 
 Alternative to the object & method args of [`send_invite`](#send-invite).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Accept Invite Callback
+
+> `accept_invite_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`accept_invite`](#accept-invite).
 
 #### Arguments
 
