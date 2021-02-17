@@ -138,9 +138,10 @@ Should only be called after the `current_user_update` signal is released.
 
 ### Current User Has Flag
 
-> `current_user_has_flag(user_flag: Discord.UserFlag) -> bool | Discord.Result`
+> `current_user_has_flag(user_flag: Discord.UserFlag, [callback_target: Object, callback_method: String]) -> void`
 
 Checks if the current user has the flag given.
+Has a corresponding signal [`current_user_has_flag_callback`](#current-user-has-flag-callback) that can be used instead of the optional target & method args.
 
 Should only be called after the `current_user_update` signal is released.
 
@@ -148,13 +149,13 @@ Should only be called after the `current_user_update` signal is released.
 
 - `user_flag: Discord.UserFlag` - The user flag to check for.
 
-#### Returns
+#### Optional Args
 
-`bool` - Whether the user has the specified flag.
+- `callback_target: Object` - The callback target.
 
-**or**
+  `callback_method: String` - The callback method's name.
 
-`Discord.Result` - The resulting error, if the command failed.
+  `current_user_has_flag_callback(result: Discord.Result, has_flag: bool)`
 
 ## Signals
 
@@ -199,3 +200,15 @@ Alternative to the object & method args of [`get_current_user_premium_type`](#ge
 - `result: Discord.Result` - The result of the command.
 
 - `premium_type: Discord.PremiumType` - The premium type of the current user.
+
+### Current User Has Flag Callback
+
+> `current_user_has_flag_callback(result: Discord.Result, has_flag: bool)`
+
+Alternative to the object & method args of [`current_user_has_flag`](#current-user-has-flag).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `has_flag: bool` - Whether the current user has the specified flag.
