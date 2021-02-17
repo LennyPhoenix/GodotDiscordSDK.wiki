@@ -56,6 +56,11 @@
     - [Activity Spectate](#activity-spectate)
     - [Activity Join Request](#activity-join-request)
     - [Activity Invite](#activity-invite)
+    - [Update Activity Callback](#update-activity-callback)
+    - [Clear Activity Callback](#clear-activity-callback)
+    - [Send Request Reply Callback](#send-request-reply-callback)
+    - [Send Invite Callback](#send-invite-callback)
+    - [Accept Invite Callback](#accept-invite-callback)
 
 # Activity Timestamps
 
@@ -490,8 +495,6 @@ Fires when the user receives a join or spectate invite.
 - `user: Discord.User` - The user asking to join.
 
 - `activity: Discord.Activity` - The inviting user's current activity.
-
-## Signals
 
 ### Update Activity Callback
 

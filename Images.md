@@ -18,6 +18,10 @@
     - [Fetch](#fetch)
     - [Get Dimensions](#get-dimensions)
     - [Get Data](#get-data)
+  - [Signals](#signals)
+    - [Fetch Callback](#fetch-callback)
+    - [Get Dimensions Callback](#get-dimensions-callback)
+    - [Get Data Callback](#get-data-callback)
 
 # Image Dimensions
 

@@ -9,6 +9,8 @@
     - [Run Callbacks](#run-callbacks)
     - [Get User Manager](#get-user-manager)
     - [Get Image Manager](#get-image-manager)
+  - [Signals](#signals)
+    - [Log Hook](#log-hook)
 
 # Core
 

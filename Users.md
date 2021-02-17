@@ -14,10 +14,15 @@
   - [Methods](#methods)
     - [Get Current User](#get-current-user)
     - [Get User](#get-user)
+    - [Optional Args](#optional-args)
     - [Get Current User Premium Type](#get-current-user-premium-type)
     - [Current User Has Flag](#current-user-has-flag)
   - [Signals](#signals)
     - [Current User Update](#current-user-update)
+    - [Get Current User Callback](#get-current-user-callback)
+    - [Get User Callback](#get-user-callback)
+    - [Get Current User Premium Type Callback](#get-current-user-premium-type-callback)
+    - [Current User Has Flag Callback](#current-user-has-flag-callback)
 
 # User
 
