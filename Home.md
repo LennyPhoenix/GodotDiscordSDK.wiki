@@ -12,6 +12,7 @@ You can download the source code and compile yourself, or download the shared li
 
 - [Installation](Installation)
 - [Compiling](Compiling)
+- [Callbacks](Callbacks)
 - [Core](Core)
 - [Users](Users)
 - [Images](Images)
