@@ -56,6 +56,11 @@
     - [Activity Spectate](#activity-spectate)
     - [Activity Join Request](#activity-join-request)
     - [Activity Invite](#activity-invite)
+    - [Update Activity Callback](#update-activity-callback)
+    - [Clear Activity Callback](#clear-activity-callback)
+    - [Send Request Reply Callback](#send-request-reply-callback)
+    - [Send Invite Callback](#send-invite-callback)
+    - [Accept Invite Callback](#accept-invite-callback)
 
 # Activity Timestamps
 
@@ -358,13 +363,16 @@ Used if you are distributing this SDK on Steam. Registers your game's Steam app 
 
 ### Update Activity
 
-> `update_activity(activity: Discord.Activity, callback_target: Object, callback_method: String) -> void`
+> `update_activity(activity: Discord.Activity, [callback_target: Object, callback_method: String]) -> void`
 
 Updates the user's displayed activity, and returns the success via a callback.
+Has a corresponding signal [`update_activity_callback`](#update-activity-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `activity: Discord.Activity` - The new activity for the user.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -374,11 +382,12 @@ Updates the user's displayed activity, and returns the success via a callback.
 
 ### Clear Activity
 
-> `clear_activity(callback_target: Object, callback_method: String) -> void`
+> `clear_activity([callback_target: Object, callback_method: String]) -> void`
 
 Clears the user's current activity RPC.
+Has a corresponding signal [`clear_activity_callback`](#clear-activity-callback) that can be used instead of the optional target & method args.
 
-#### Arguments
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -388,15 +397,18 @@ Clears the user's current activity RPC.
 
 ### Send Request Reply
 
-> `send_request_reply(user_id: int, reply: Discord.ActivityJoinRequest, callback_target: Object, callback_method: String) -> void`
+> `send_request_reply(user_id: int, reply: Discord.ActivityJoinRequest, [callback_target: Object, callback_method: String]) -> void`
 
 Sends a reply to an Ask to Join request.
+Has a corresponding signal [`send_request_reply_callback`](#send-request-reply-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `user_id: int` - The user ID of the person who asked to join.
 
 - `reply: Discord.ActivityJoinRequest` - The response to send: `No`, `Yes`, or `Ignore`.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -406,9 +418,10 @@ Sends a reply to an Ask to Join request.
 
 ### Send Invite
 
-> `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, callback_target: Object, callback_method: String) -> void`
+> `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, [callback_target: Object, callback_method: String]) -> void`
 
 Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
+Has a corresponding signal [`send_invite__callback`](#send-invite-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
@@ -418,6 +431,8 @@ Sends a game invite to a given user. If you do not have a valid activity with al
 
 - `content: String` - A message to send along with the invite.
 
+#### Optional Args
+
 - `callback_target: Object` - The callback target.
 
   `callback_method: String` - The callback method's name.
@@ -426,13 +441,16 @@ Sends a game invite to a given user. If you do not have a valid activity with al
 
 ### Accept Invite
 
-> `accept_invite(user_id: int, callback_target: Object, callback_method: String) -> void`
+> `accept_invite(user_id: int, [callback_target: Object, callback_method: String]) -> void`
 
 Accepts a game invitation from a given user ID.
+Has a corresponding signal [`accept_invite__callback`](#accept-invite-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `user_id: int` - The ID of the user who invited you.
+
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -485,3 +503,53 @@ Fires when the user receives a join or spectate invite.
 - `user: Discord.User` - The user asking to join.
 
 - `activity: Discord.Activity` - The inviting user's current activity.
+
+### Update Activity Callback
+
+> `update_activity_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`update_activity`](#update-activity).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Clear Activity Callback
+
+> `clear_activity_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`clear_activity`](#clear-activity).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Send Request Reply Callback
+
+> `send_request_reply_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`send_request_reply`](#send-request-reply).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Send Invite Callback
+
+> `send_invite_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`send_invite`](#send-invite).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+### Accept Invite Callback
+
+> `accept_invite_callback(result: Discord.Result)`
+
+Alternative to the object & method args of [`accept_invite`](#accept-invite).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.

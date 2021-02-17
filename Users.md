@@ -14,10 +14,15 @@
   - [Methods](#methods)
     - [Get Current User](#get-current-user)
     - [Get User](#get-user)
+    - [Optional Args](#optional-args)
     - [Get Current User Premium Type](#get-current-user-premium-type)
     - [Current User Has Flag](#current-user-has-flag)
   - [Signals](#signals)
     - [Current User Update](#current-user-update)
+    - [Get Current User Callback](#get-current-user-callback)
+    - [Get User Callback](#get-user-callback)
+    - [Get Current User Premium Type Callback](#get-current-user-premium-type-callback)
+    - [Current User Has Flag Callback](#current-user-has-flag-callback)
 
 # User
 
@@ -85,13 +90,14 @@ Contains methods and events related to users.
 
 ### Get Current User
 
-> `get_current_user(callback_target: Object, callback_method: String) -> void`
+> `get_current_user([callback_target: Object, callback_method: String]) -> void`
 
 Gets the current user, and returns it via a callback.
+Has a corresponding signal [`get_current_user_callback`](#get-current-user-callback) that can be used instead of the optional target & method args.
 
 Should only be called after the `current_user_update` signal is released.
 
-#### Arguments
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -101,13 +107,16 @@ Should only be called after the `current_user_update` signal is released.
 
 ### Get User
 
-> `get_user(user_id: int, callback_target: Object, callback_method: String) -> void`
+> `get_user(user_id: int, [callback_target: Object, callback_method: String]) -> void`
 
 Gets the user of a given ID, and returns it via a callback.
+Has a corresponding signal [`get_user_callback`](#get-user-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `user_id: int` - The ID of the user to fetch.
+
+### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -117,13 +126,14 @@ Gets the user of a given ID, and returns it via a callback.
 
 ### Get Current User Premium Type
 
-> `get_current_user_premium_type(callback_target: Object, callback_method: String) -> void`
+> `get_current_user_premium_type([callback_target: Object, callback_method: String]) -> void`
 
 Gets the current user's premium type, and returns it via a callback.
+Has a corresponding signal [`get_current_user_premium_type_callback`](#get-current-user-premium-type-callback) that can be used instead of the optional target & method args.
 
 Should only be called after the `current_user_update` signal is released.
 
-#### Arguments
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
@@ -133,9 +143,10 @@ Should only be called after the `current_user_update` signal is released.
 
 ### Current User Has Flag
 
-> `current_user_has_flag(user_flag: Discord.UserFlag) -> bool | Discord.Result`
+> `current_user_has_flag(user_flag: Discord.UserFlag, [callback_target: Object, callback_method: String]) -> void`
 
 Checks if the current user has the flag given.
+Has a corresponding signal [`current_user_has_flag_callback`](#current-user-has-flag-callback) that can be used instead of the optional target & method args.
 
 Should only be called after the `current_user_update` signal is released.
 
@@ -143,13 +154,13 @@ Should only be called after the `current_user_update` signal is released.
 
 - `user_flag: Discord.UserFlag` - The user flag to check for.
 
-#### Returns
+#### Optional Args
 
-`bool` - Whether the user has the specified flag.
+- `callback_target: Object` - The callback target.
 
-**or**
+  `callback_method: String` - The callback method's name.
 
-`Discord.Result` - The resulting error, if the command failed.
+  `current_user_has_flag_callback(result: Discord.Result, has_flag: bool)`
 
 ## Signals
 
@@ -158,3 +169,51 @@ Should only be called after the `current_user_update` signal is released.
 > `current_user_update()`
 
 Called when the user has updated their information, or when the user is first fetched.
+
+### Get Current User Callback
+
+> `get_current_user_callback(result: Discord.Result, user: Discord.User)`
+
+Alternative to the object & method args of [`get_current_user`](#get-current-user).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `user: Discord.User` - The current user data.
+
+### Get User Callback
+
+> `get_user_callback(result: Discord.Result, user: Discord.User)`
+
+Alternative to the object & method args of [`get_user`](#get-user).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `user: Discord.User` - The fetched user data.
+
+### Get Current User Premium Type Callback
+
+> `get_current_user_premium_type_callback(result: Discord.Result, premium_type: Discord.PremiumType)`
+
+Alternative to the object & method args of [`get_current_user_premium_type`](#get-current-user-premium-type).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `premium_type: Discord.PremiumType` - The premium type of the current user.
+
+### Current User Has Flag Callback
+
+> `current_user_has_flag_callback(result: Discord.Result, has_flag: bool)`
+
+Alternative to the object & method args of [`current_user_has_flag`](#current-user-has-flag).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `has_flag: bool` - Whether the current user has the specified flag.
