@@ -137,21 +137,22 @@ Has a corresponding signal [`get_dimensions_callback`](#get-dimensions-callback)
 
 ### Get Data
 
-> `get_data(handle: Discord.ImageHandle) -> PoolByteArray | Discord.Result`
+> `get_data(handle: Discord.ImageHandle, [callback_target: Object, callback_method: String]) -> void`
 
-Get's the image's byte-data.
+Get's the image's byte-data in the format `Image.FORMAT_RGBA8`.
+Has a corresponding signal [`get_data_callback`](#get-data-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `handle: Discord.ImageHandle` - The image data-handle.
 
-#### Returns
+#### Optional Args
 
-- `PoolByteArray` - The raw byte data of the image, in the format `Image.FORMAT_RGBA8`.
+- `callback_target: Object` - The callback target.
 
-**or**
-
-- `Discord.Result` - The resulting error, if the command failed.
+  `callback_method: String` - The callback method's name.
+  
+  `get_data_callback(result: Discord.Result, data: PoolByteArray)`
 
 ## Signals
 
@@ -178,3 +179,15 @@ Alternative to the object & method args of [`get_dimensions`](#get-dimensions).
 - `result: Discord.Result` - The result of the command.
 
 - `dimensions: Discord.ImageDimensions` - The source image's dimensions.
+
+### Get Data Callback
+
+> `get_data_callback(result: Discord.Result, data: PoolByteArray)`
+
+Alternative to the object & method args of [`get_data`](#get-data).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `data: PoolByteArray` - The raw byte data of the image, in the format `Image.FORMAT_RGBA8`.
