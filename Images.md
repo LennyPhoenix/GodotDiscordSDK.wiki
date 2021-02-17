@@ -118,21 +118,22 @@ Has a corresponding signal [`fetch_callback`](#fetch-callback) that can be used 
 
 ### Get Dimensions
 
-> `get_dimensions(handle: Discord.ImageHandle) -> Discord.ImageDimensions | Discord.Result`
+> `get_dimensions(handle: Discord.ImageHandle, [callback_target: Object, callback_method: String]) -> void`
 
 Get's the **original** dimensions for the given image, these will not necessarily match the image handle's `size` property in the case that the source image for the avatar is smaller than the requested size.
+Has a corresponding signal [`get_dimensions_callback`](#get-dimensions-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `handle: Discord.ImageHandle` - The image data-handle.
 
-#### Returns
+#### Optional Args
 
-`Discord.ImageDimensions` - The source image's dimensions.
+- `callback_target: Object` - The callback target.
 
-**or**
+  `callback_method: String` - The callback method's name.
 
-`Discord.Result` - The resulting error, if the command failed.
+  `get_dimensions_callback(result: Discord.Result, dimensions: Discord.ImageDimensions)`
 
 ### Get Data
 
@@ -156,7 +157,7 @@ Get's the image's byte-data.
 
 ### Fetch Callback
 
-> `fetch_callbacks(result: Discord.Result, handle: Discord.ImageHandle)`
+> `fetch_callback(result: Discord.Result, handle: Discord.ImageHandle)`
 
 Alternative to the object & method args of [`fetch`](#fetch).
 
@@ -165,3 +166,15 @@ Alternative to the object & method args of [`fetch`](#fetch).
 - `result: Discord.Result` - The result of the command.
 
 - `handle: Discord.ImageHandle` - The resulting fetched image handle.
+
+### Get Dimensions Callback
+
+> `get_dimensions_callback(result: Discord.Result, dimensions: Discord.ImageDimensions)`
+
+Alternative to the object & method args of [`get_dimensions`](#get-dimensions).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `dimensions: Discord.ImageDimensions` - The source image's dimensions.
