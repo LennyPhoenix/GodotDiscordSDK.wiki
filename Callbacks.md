@@ -125,7 +125,7 @@ func _process(_delta: float) -> void:
 Output:
 
 ```txt
-This will print before the callback.
+This will always print before the callback.
 Fetched user: @LennyPhoenix#0001
 ```
 
