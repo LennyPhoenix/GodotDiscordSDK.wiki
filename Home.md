@@ -6,8 +6,6 @@ The Godot Discord SDK is a GDNative library that allows interaction with the Dis
 As it is a GDNative library, it does not require compiling the entire engine, making it extremely easy to add to your project.
 You can download the source code and compile yourself, or download the shared libraries as artefacts when the CI environment is deployed.
 
-> NOTE: All functions will return `Discord.Result.INVALID_COMMAND` if insufficient arguments are passed.
-
 ## Contents
 
 - [Installation](Installation)
