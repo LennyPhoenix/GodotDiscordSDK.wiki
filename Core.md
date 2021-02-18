@@ -9,6 +9,7 @@
     - [Run Callbacks](#run-callbacks)
     - [Get User Manager](#get-user-manager)
     - [Get Image Manager](#get-image-manager)
+    - [Get Activity Manager](#get-activity-manager)
   - [Signals](#signals)
     - [Log Hook](#log-hook)
 
@@ -86,31 +87,33 @@ Runs any callbacks, it is recommended to put this in `_process`.
 
 ### Get User Manager
 
-> `get_user_manager() -> Discord.UserManager | Discord.Result`
+> `get_user_manager() -> Discord.UserManager`
 
 Gets the User Manager for this Discord instance.
 
 #### Returns
 
-`Discord.UserManager` - The corresponding User Manager for this Discord instance.
-
-**or**
-
-`Discord.Result` - Will always return `Discord.Result.INVALID_COMMAND` if `Create` has not yet been called.
+`Discord.UserManager` - The corresponding User Manager.
 
 ### Get Image Manager
 
-> `get_image_manager() -> Discord.ImageManager | Discord.Result`
+> `get_image_manager() -> Discord.ImageManager`
 
 Gets the Image Manager for this Discord instance.
 
 #### Returns
 
-`Discord.ImageManager` - The corresponding Image Manager for this Discord instance.
+`Discord.ImageManager` - The corresponding Image Manager.
 
-**or**
+### Get Activity Manager
 
-`Discord.Result` - Will always return `Discord.Result.INVALID_COMMAND` if `Create` has not yet been called.
+> `get_activity_manager() -> Discord.ActivityManager`
+
+Gets the Activity Manager for this Discord instance.
+
+#### Returns
+
+`Discord.ActivityManager` - The corresponding Activity Manager.
 
 ## Signals
 
