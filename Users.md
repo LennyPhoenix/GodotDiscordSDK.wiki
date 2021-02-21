@@ -14,7 +14,6 @@
   - [Methods](#methods)
     - [Get Current User](#get-current-user)
     - [Get User](#get-user)
-    - [Optional Args](#optional-args)
     - [Get Current User Premium Type](#get-current-user-premium-type)
     - [Current User Has Flag](#current-user-has-flag)
   - [Signals](#signals)
@@ -116,7 +115,7 @@ Has a corresponding signal [`get_user_callback`](#get-user-callback) that can be
 
 - `user_id: int` - The ID of the user to fetch.
 
-### Optional Args
+#### Optional Args
 
 - `callback_target: Object` - The callback target.
 
