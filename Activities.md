@@ -444,7 +444,7 @@ Has a corresponding signal [`send_invite__callback`](#send-invite-callback) that
 > `accept_invite(user_id: int, [callback_target: Object, callback_method: String]) -> void`
 
 Accepts a game invitation from a given user ID.
-Has a corresponding signal [`accept_invite__callback`](#accept-invite-callback) that can be used instead of the optional target & method args.
+Has a corresponding signal [`accept_invite_callback`](#accept-invite-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
