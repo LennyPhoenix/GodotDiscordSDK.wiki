@@ -12,6 +12,8 @@
     - [Type](#type)
     - [User](#user)
     - [Presence](#presence-1)
+- [RelationshipManager](#relationshipmanager)
+  - [Description](#description-2)
 
 # Presence
 
@@ -79,3 +81,13 @@ The user's current presence.
 
 Default: `new Discord.Presence`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
+
+# RelationshipManager
+
+> `Discord.RelationshipManager`
+
+Extends `Reference`.
+
+## Description
+
+Contains methods and events related to relationships.
