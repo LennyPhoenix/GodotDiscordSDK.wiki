@@ -6,6 +6,12 @@
   - [Properties](#properties)
     - [Status](#status)
     - [Activity](#activity)
+- [Relationship](#relationship)
+  - [Description](#description-1)
+  - [Properties](#properties-1)
+    - [Type](#type)
+    - [User](#user)
+    - [Presence](#presence-1)
 
 # Presence
 
@@ -34,4 +40,42 @@ Default: `Discord.Status.OFFLINE`
 The user's current activity.
 
 Default: `new Discord.Activity`
+*(Will appear as `[empty]` in the editor due to current limitations.)*
+
+# Relationship
+
+> `Discord.Relationship`
+
+Extends `Resource`.
+
+## Description
+
+Contains information about a relationship with a user.
+
+## Properties
+
+### Type
+
+> `type: Discord.RelationshipType`
+
+What kind of relationship it is.
+
+Default: `Discord.RelationshipType.NONE`
+
+### User
+
+> `user: Discord.User`
+
+The user the relationship is for.
+
+Default: `new Discord.User`
+*(Will appear as `[empty]` in the editor due to current limitations.)*
+
+### Presence
+
+> `presence: Discord.Presence`
+
+The user's current presence.
+
+Default: `new Discord.Presence`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
