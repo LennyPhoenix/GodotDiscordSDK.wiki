@@ -14,6 +14,8 @@
     - [Presence](#presence-1)
 - [RelationshipManager](#relationshipmanager)
   - [Description](#description-2)
+  - [Signals](#signals)
+    - [Refresh](#refresh)
 
 # Presence
 
@@ -91,3 +93,11 @@ Extends `Reference`.
 ## Description
 
 Contains methods and events related to relationships.
+
+## Signals
+
+### Refresh
+
+> `refresh()`
+
+Fires at initialization when Discord has cached a snapshot of the current status of all your relationships. Wait for this to fire before calling `filter` within its callback.
