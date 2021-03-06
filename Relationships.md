@@ -16,6 +16,7 @@
   - [Description](#description-2)
   - [Signals](#signals)
     - [Refresh](#refresh)
+    - [Relationship Update](#relationship-update)
 
 # Presence
 
@@ -101,3 +102,13 @@ Contains methods and events related to relationships.
 > `refresh()`
 
 Fires at initialization when Discord has cached a snapshot of the current status of all your relationships. Wait for this to fire before calling `filter` within its callback.
+
+### Relationship Update
+
+> `relationship_update(relationship: Discord.Relationship)`
+
+Fires when a relationship in the filtered list changes, like an updated presence or user attribute.
+
+#### Arguments
+
+- `relationship: Discord.Relationship` - The relationship that changed.
