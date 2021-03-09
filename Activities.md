@@ -226,6 +226,7 @@ Default: `""`
 
 A unique hash for spectating, limited to 127 characters.
 Required for the Spectate button to be visible.
+`[Deprecated]`
 
 Default: `""`
 
@@ -420,14 +421,14 @@ Has a corresponding signal [`send_request_reply_callback`](#send-request-reply-c
 
 > `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, [callback_target: Object, callback_method: String]) -> void`
 
-Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and spectate invites function properly.
+Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and ~spectate~ invites function properly.
 Has a corresponding signal [`send_invite__callback`](#send-invite-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
 - `user_id: int` - The user ID of the person to invite.
 
-- `type: Discord.ActivityActionType` - This marks the invite as an invitation to join or spectate.
+- `type: Discord.ActivityActionType` - This marks the invite as an invitation to join or ~spectate~.
 
 - `content: String` - A message to send along with the invite.
 
@@ -474,7 +475,8 @@ Fires when a user accepts a game chat invite or receives confirmation from Askin
 
 > `activity_spectate(spectate_secret: String)`
 
-Fires when a user accepts a spectate chat invite or clicks the Spectate button on a user's profile.
+Fires when a user accepts a spectate chat invite or clicks the Spectate button on a user's profile. 
+`[Deprecated]`
 
 #### Arguments
 
@@ -494,11 +496,11 @@ Fires when a user asks to join the current user's game.
 
 > `activity_invite(type: Discord.ActivityActionType, user: Discord.User, activity: Discord.Activity)`
 
-Fires when the user receives a join or spectate invite.
+Fires when the user receives a join or ~spectate~ invite.
 
 #### Arguments
 
-- `type: Discord.ActivityActionType` - Whether this invite is to join or spectate.
+- `type: Discord.ActivityActionType` - Whether this invite is to join or ~spectate~.
 
 - `user: Discord.User` - The user asking to join.
 
