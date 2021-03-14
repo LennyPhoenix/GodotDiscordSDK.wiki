@@ -17,10 +17,12 @@
   - [Methods](#methods)
     - [Filter](#filter)
     - [Get](#get)
+    - [Get At](#get-at)
   - [Signals](#signals)
     - [Refresh](#refresh)
     - [Relationship Update](#relationship-update)
     - [Get Callback](#get-callback)
+    - [Get At Callback](#get-at-callback)
 
 # Presence
 
@@ -157,6 +159,27 @@ Should only be called after the `refresh` signal is released.
 
   `get_callback(result: Discord.Result, relationship: Discord.Relationship)`
 
+### Get At
+
+> `get_at(index: int, [callback_target: Object, callback_method: String]) -> void`
+
+Get the relationship at a given index when iterating over a list of relationships.
+Has a corresponding signal [`get_at_callback`](#get-at-callback) that can be used instead of the optional target & method args.
+
+Requires a filter to be set.
+
+#### Arguments
+
+- `index: int` - The index in the list of relationships.
+
+#### Optional Args
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `get_at_callback(result: Discord.Result, relationship: Discord.Relationship)`
+
 ## Signals
 
 ### Refresh
@@ -180,6 +203,18 @@ Fires when a relationship in the filtered list changes, like an updated presence
 > `get_callback(result: Discord.Result, relationship: Discord.Relationship)`
 
 Alternative to the object & method args of [`get`](#get).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `relationship: Discord.Relationship` - The relationship between you and the user.
+
+### Get At Callback
+
+> `get_at_callback(result: Discord.Result, relationship: Discord.Relationship)`
+
+Alternative to the object & method args of [`get_at`](#get-at).
 
 #### Arguments
 
