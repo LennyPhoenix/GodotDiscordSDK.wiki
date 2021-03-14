@@ -16,9 +16,11 @@
   - [Description](#description-2)
   - [Methods](#methods)
     - [Filter](#filter)
+    - [Get](#get)
   - [Signals](#signals)
     - [Refresh](#refresh)
     - [Relationship Update](#relationship-update)
+    - [Get Callback](#get-callback)
 
 # Presence
 
@@ -106,7 +108,7 @@ Contains methods and events related to relationships.
 Sets the filter for any future relationship commands. Filter should return a boolean.
 Because signals cannot return a value, this method does not have a corresponding signal callback.
 
-**WILL NOT WORK BEFORE `refresh` IS EMITTED.**
+Should only be called after the `refresh` signal is released.
 
 #### Arguments
 
@@ -134,6 +136,27 @@ func _filter(relationship: Discord.Relationship) -> bool:
 
 ```
 
+### Get
+
+> `get(user_id: int, [callback_target: Object, callback_method: String]) -> void`
+
+Get the relationship between the current user and a given user by id.
+Has a corresponding signal [`get_callback`](#get-callback) that can be used instead of the optional target & method args.
+
+Should only be called after the `refresh` signal is released.
+
+#### Arguments
+
+- `user_id: int` - The ID of the user to fetch.
+
+#### Optional Args
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `get_callback(result: Discord.Result, relationship: Discord.Relationship)`
+
 ## Signals
 
 ### Refresh
@@ -151,3 +174,15 @@ Fires when a relationship in the filtered list changes, like an updated presence
 #### Arguments
 
 - `relationship: Discord.Relationship` - The relationship that changed.
+
+### Get Callback
+
+> `get_callback(result: Discord.Result, relationship: Discord.Relationship)`
+
+Alternative to the object & method args of [`get`](#get).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `relationship: Discord.Relationship` - The relationship between you and the user.
