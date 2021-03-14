@@ -18,11 +18,13 @@
     - [Filter](#filter)
     - [Get](#get)
     - [Get At](#get-at)
+    - [Count](#count)
   - [Signals](#signals)
     - [Refresh](#refresh)
     - [Relationship Update](#relationship-update)
     - [Get Callback](#get-callback)
     - [Get At Callback](#get-at-callback)
+    - [Count Callback](#count-callback)
 
 # Presence
 
@@ -180,6 +182,23 @@ Requires a filter to be set.
 
   `get_at_callback(result: Discord.Result, relationship: Discord.Relationship)`
 
+### Count
+
+> `count([callback_target: Object, callback_method: String]) -> void`
+
+Get the number of relationships that match your filter.
+Has a corresponding signal [`count_callback`](#count-callback) that can be used instead of the optional target & method args.
+
+Requires a filter to be set.
+
+#### Optional Args
+
+- `callback_target: Object` - The callback target.
+
+  `callback_method: String` - The callback method's name.
+
+  `count_callback(result: Discord.Result, count: int)`
+
 ## Signals
 
 ### Refresh
@@ -221,3 +240,15 @@ Alternative to the object & method args of [`get_at`](#get-at).
 - `result: Discord.Result` - The result of the command.
 
 - `relationship: Discord.Relationship` - The relationship between you and the user.
+
+### Count Callback
+
+> `count_callback(result: Discord.Result, count: int)`
+
+Alternative to the object & method args of [`count`](#count).
+
+#### Arguments
+
+- `result: Discord.Result` - The result of the command.
+
+- `count: int` - The number of relationships that match your filter.
