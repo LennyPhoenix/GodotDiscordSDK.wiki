@@ -1,3 +1,5 @@
+This module (and its corresponding manager) helps you to manage Rich Presence and Activities for your game on Discord, allowing other users on Discord to see what they are doing in game.
+
 # Contents
 
 - [Contents](#contents)

@@ -1,3 +1,5 @@
+This module (and its corresponding manager) helps you fetch data for images in Discord, mainly user's avatars.
+
 # Contents
 
 - [Contents](#contents)
