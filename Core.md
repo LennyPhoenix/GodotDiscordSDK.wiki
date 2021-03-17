@@ -1,10 +1,19 @@
 This module is the starting point for your Discord SDK application, and contains the [Core](#core) class which is required to access the other modules.
 
+<!-- TOC Start -->
 # Contents
 
-- [Contents](#contents)
-- [Core](#core)
+- [Result (Enum)](#result-enum)
   - [Description](#description)
+  - [Items](#items)
+- [Create Flags (Enum)](#create-flags-enum)
+  - [Description](#description-1)
+  - [Items](#items-1)
+- [Log Level (Enum)](#log-level-enum)
+  - [Description](#description-2)
+  - [Items](#items-2)
+- [Core](#core)
+  - [Description](#description-3)
   - [Methods](#methods)
     - [Create](#create)
     - [Set Log Hook](#set-log-hook)
@@ -15,6 +24,90 @@ This module is the starting point for your Discord SDK application, and contains
     - [Get Relationship Manager](#get-relationship-manager)
   - [Signals](#signals)
     - [Log Hook](#log-hook)
+
+<!-- TOC End -->
+# Result (Enum)
+
+> `Discord.Result`
+
+## Description
+
+A result of a callback, event or function.
+
+## Items
+
+- `0: OK` - Everything is good.
+- `1: SERVICE_UNAVAILABLE` - Discord isn't working.
+- `2: INVALID_VERSION` - The SDK version may be outdated.
+- `3: LOCK_FAILED` - An internal error on transactional operations.
+- `4: INTERNAL_ERROR` - Something on our side went wrong.
+- `5: INVALID_PAYLOAD` - The data you sent didn't match what we expected.
+- `6: INVALID_COMMAND` - That's not a thing you can do.
+- `7: INVALID_PERMISSIONS` - You aren't authorized to do that.
+- `8: NOT_FETCHED` - Couldn't fetch what you wanted.
+- `9: NOT_FOUND` - What you're looking for doesn't exist.
+- `10: CONFLICT` - User already has a network connection open on that channel.
+- `11: INVALID_SECRET` - Activity secrets must be unique and not match party ID.
+- `12: INVALID_JOIN_SECRET` - Join request for that user does not exist.
+- `13: NO_ELIGIBLE_ACTIVITY` - You accidentally set an `application_id` in your `update_activity()` payload.
+- `14: INVALID_INVITE` - Your game invite is no longer valid.
+- `15: NOT_AUTENTICATED` - The internal auth call failed for the user, and you can't do this.
+- `16: INVALID_ACCESS_TOKEN` - The user's bearer token is invalid.
+- `17: APPLICATION_MISMATCH` - Access token belongs to another application.
+- `18: INVALID_DATA_URL` - Something internally went wrong fetching image data.
+- `19: INVALID_BASE_64` - Not valid Base64 data.
+- `20: NOT_FILTERED` - You're trying to access the list before creating a stable list with `filter()`.
+- `21: LOBBY_FULL` - The lobby full.
+- `22: INVALID_LOBBY_SECRET` - The secret you're using to connect is wrong.
+- `23: INVALID_FILENAME` - File name is too long.
+- `24: INVALID_FILE_SIZE` - File is too large.
+- `25: INVALID_ENTITLEMENT` - The user does not have the right entitlement for this game.
+- `26: NOT_INSTALLED` - Discord is not installed.
+- `27: NOT_RUNNING` - Discord is not running.
+- `28: INSUFFICIENT_BUFFER` - Insufficient buffer space when trying to write.
+- `29: PURCHASE_CANCELLED` - User cancelled the purchase flow.
+- `30: INVALID_GUILD` - Discord guild does not exist.
+- `31: INVALID_EVENT` - The event you're trying to subscribe to does not exist.
+- `32: INVALID_CHANNEL` - Discord channel does not exist.
+- `33: INVALID_ORIGIN` - The origin header on the socket does not match what you've registered.
+- `34: RATE_LIMITED` - You are calling that method too quickly.
+- `35: OAUTH2_ERROR` - The OAuth2 process failed at some point.
+- `36: SELECT_CHANNEL_TIMEOUT` - The user took too long selecting a channel for an invite.
+- `37: GET_GUILD_TIMEOUT` - Took too long trying to fetch the guild.
+- `38: SELECT_VOID_FORCE_REQUIRED` - Push to talk is required for this channel.
+- `39: CAPTURE_SHORTCUT_ALREADY_LISTENING` - That push to talk shortcut is already registered.
+- `40: UNAUTHORIZED_FOR_ACHIEVEMENT` - Your application cannot update this achievement.
+- `41: INVALID_GIFT_CODE` - The gift code is not valid.
+- `42: PURCHASE_ERROR` - Something went wrong during the purchase flow.
+- `43: TRANSACTION_ABORTED` - Purchase flow aborted because the SDK is being torn down.
+
+# Create Flags (Enum)
+
+> `Discord.CreateFlags`
+
+## Description
+
+Enum for the Discord Core's creation flags.
+
+## Items
+
+- `0: DEFAULT`
+- `1: NO_REQUIRE_DISCORD`
+
+# Log Level (Enum)
+
+> `Discord.LogLevel`
+
+## Description
+
+Enum for a Discord debug log's level.
+
+## Items
+
+- `1: ERROR`
+- `2: WARN`
+- `3: INFO`
+- `4: DEBUG`
 
 # Core
 

@@ -1,8 +1,8 @@
 This module (and its corresponding manager) helps you to manage Rich Presence and Activities for your game on Discord, allowing other users on Discord to see what they are doing in game.
 
+<!-- TOC Start -->
 # Contents
 
-- [Contents](#contents)
 - [Activity Timestamps](#activity-timestamps)
   - [Description](#description)
   - [Properties](#properties)
@@ -64,6 +64,7 @@ This module (and its corresponding manager) helps you to manage Rich Presence an
     - [Send Invite Callback](#send-invite-callback)
     - [Accept Invite Callback](#accept-invite-callback)
 
+<!-- TOC End -->
 # Activity Timestamps
 
 > `Discord.ActivityTimestamps`

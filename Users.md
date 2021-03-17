@@ -1,8 +1,8 @@
 This module (and its [corresponding manager](#user-manager)) can be used to retrieve basic information about a user on Discord, including the current one.
 
+<!-- TOC Start -->
 # Contents
 
-- [Contents](#contents)
 - [User](#user)
   - [Description](#description)
   - [Properties](#properties)
@@ -25,6 +25,7 @@ This module (and its [corresponding manager](#user-manager)) can be used to retr
     - [Get Current User Premium Type Callback](#get-current-user-premium-type-callback)
     - [Current User Has Flag Callback](#current-user-has-flag-callback)
 
+<!-- TOC End -->
 # User
 
 > `Discord.User`

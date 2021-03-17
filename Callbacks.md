@@ -1,6 +1,6 @@
+<!-- TOC Start -->
 # Contents
 
-- [Contents](#contents)
 - [Intro](#intro)
 - [Traditional Callbacks](#traditional-callbacks)
   - [Example](#example)
@@ -11,6 +11,7 @@
     - [Example](#example-2)
 - [Ordering](#ordering)
 
+<!-- TOC End -->
 # Intro
 
 If a method returns multiple values (for example an error result, and a user object) it will return these items via **callbacks**.

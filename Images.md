@@ -1,8 +1,8 @@
 This module (and its [corresponding manager](#image-manager)) helps you fetch data for images in Discord, mainly user's avatars.
 
+<!-- TOC Start -->
 # Contents
 
-- [Contents](#contents)
 - [Image Dimensions](#image-dimensions)
   - [Description](#description)
   - [Properties](#properties)
@@ -25,6 +25,7 @@ This module (and its [corresponding manager](#image-manager)) helps you fetch da
     - [Get Dimensions Callback](#get-dimensions-callback)
     - [Get Data Callback](#get-data-callback)
 
+<!-- TOC End -->
 # Image Dimensions
 
 > `Discord.ImageDimensions`

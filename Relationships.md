@@ -3,9 +3,9 @@ This module (and its [corresponding manager](#relationship-manager)) helps you a
 - Filter those relationships based on a given criteria.
 - Build a user's friend list.
 
+<!-- TOC Start -->
 # Contents
 
-- [Contents](#contents)
 - [Presence](#presence)
   - [Description](#description)
   - [Properties](#properties)
@@ -31,6 +31,7 @@ This module (and its [corresponding manager](#relationship-manager)) helps you a
     - [Get At Callback](#get-at-callback)
     - [Count Callback](#count-callback)
 
+<!-- TOC End -->
 # Presence
 
 > `Discord.Presence`
