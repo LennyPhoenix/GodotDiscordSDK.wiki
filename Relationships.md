@@ -1,4 +1,4 @@
-This module (and its [corresponding manager](#relationshipmanager)) helps you access the relationships your players have made on Discord, allowing you to:
+This module (and its [corresponding manager](#relationship-manager)) helps you access the relationships your players have made on Discord, allowing you to:
 - Access a user's relationships.
 - Filter those relationships based on a given criteria.
 - Build a user's friend list.
