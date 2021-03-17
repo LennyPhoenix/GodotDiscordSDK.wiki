@@ -1,4 +1,4 @@
-This module (and its relevant manager) can be used to retrieve basic information about a user on Discord, including the current one.
+This module (and its [corresponding manager](#user-manager)) can be used to retrieve basic information about a user on Discord, including the current one.
 
 # Contents
 
