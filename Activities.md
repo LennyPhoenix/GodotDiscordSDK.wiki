@@ -322,7 +322,7 @@ Default: `false`
 
 # ActivityManager
 
-> `DisorderActivityManager`
+> `Discord.ActivityManager`
 
 Extends `Reference`.
 

@@ -10,6 +10,7 @@
     - [Get User Manager](#get-user-manager)
     - [Get Image Manager](#get-image-manager)
     - [Get Activity Manager](#get-activity-manager)
+    - [Get Relationship Manager](#get-relationship-manager)
   - [Signals](#signals)
     - [Log Hook](#log-hook)
 
@@ -114,6 +115,16 @@ Gets the Activity Manager for this Discord instance.
 #### Returns
 
 `Discord.ActivityManager` - The corresponding Activity Manager.
+
+### Get Relationship Manager
+
+> `get_relationship_manager() -> Discord.RelationshipManager`
+
+Gets the Relationship Manager for this Discord instance.
+
+#### Returns
+
+`Discord.RelationshipManager` - The corresponding Relationship Manager.
 
 ## Signals
 
