@@ -1,4 +1,4 @@
-This module (and its corresponding manager) helps you access the relationships your players have made on Discord, allowing you to:
+This module (and its [corresponding manager](#relationshipmanager)) helps you access the relationships your players have made on Discord, allowing you to:
 - Access a user's relationships.
 - Filter those relationships based on a given criteria.
 - Build a user's friend list.
@@ -17,7 +17,7 @@ This module (and its corresponding manager) helps you access the relationships y
     - [Type](#type)
     - [User](#user)
     - [Presence](#presence-1)
-- [RelationshipManager](#relationshipmanager)
+- [Relationship Manager](#relationship-manager)
   - [Description](#description-2)
   - [Methods](#methods)
     - [Filter](#filter)
@@ -98,7 +98,7 @@ The user's current presence.
 Default: `new Discord.Presence`
 *(Will appear as `[empty]` in the editor due to current limitations.)*
 
-# RelationshipManager
+# Relationship Manager
 
 > `Discord.RelationshipManager`
 

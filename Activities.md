@@ -43,7 +43,7 @@ This module (and its corresponding manager) helps you to manage Rich Presence an
     - [Party](#party)
     - [Secrets](#secrets)
     - [Instance](#instance)
-- [ActivityManager](#activitymanager)
+- [Activity Manager](#activity-manager)
   - [Description](#description-6)
   - [Methods](#methods)
     - [Register Command](#register-command)
@@ -322,7 +322,7 @@ Whether this activity is an instanced context, like a match. `[Unused]`
 
 Default: `false`
 
-# ActivityManager
+# Activity Manager
 
 > `Discord.ActivityManager`
 
