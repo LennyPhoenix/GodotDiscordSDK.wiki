@@ -1,3 +1,5 @@
+This module is the starting point for your Discord SDK application, and contains the [Core](#core) class which is required to access the other modules.
+
 # Contents
 
 - [Contents](#contents)
