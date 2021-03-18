@@ -32,6 +32,38 @@ This module (and its [corresponding manager](#relationship-manager)) helps you a
     - [Count Callback](#count-callback)
 
 <!-- TOC End -->
+# Status (Enum)
+
+> `Discord.Status`
+
+## Description
+
+Enum for the different user statuses.
+
+## Items
+
+- `0: OFFLINE`
+- `1: ONLINE`
+- `2: IDLE`
+- `3: DO_NOT_DISTURB`
+
+# Relationship Type (Enum)
+
+> `Discord.RelationshipType`
+
+## Description
+
+Enum for the different types of relationships.
+
+## Items
+
+- `0: NONE`
+- `1: FRIEND`
+- `2: BLOCKED`
+- `3: PENDING_INCOMING`
+- `4: PENDING_OUTGOING`
+- `5: IMPLICIT`
+
 # Presence
 
 > `Discord.Presence`

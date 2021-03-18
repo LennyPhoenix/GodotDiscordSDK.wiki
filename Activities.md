@@ -3,36 +3,45 @@ This module (and its corresponding manager) helps you to manage Rich Presence an
 <!-- TOC Start -->
 # Contents
 
-- [Activity Timestamps](#activity-timestamps)
+- [Activity Type (Enum)](#activity-type-enum)
   - [Description](#description)
+  - [Items](#items)
+- [Activity Action Type (Enum)](#activity-action-type-enum)
+  - [Description](#description-1)
+  - [Items](#items-1)
+- [Activity Join Request Reply (Enum)](#activity-join-request-reply-enum)
+  - [Description](#description-2)
+  - [Items](#items-2)
+- [Activity Timestamps](#activity-timestamps)
+  - [Description](#description-3)
   - [Properties](#properties)
     - [Start](#start)
     - [End](#end)
 - [Activity Assets](#activity-assets)
-  - [Description](#description-1)
+  - [Description](#description-4)
   - [Properties](#properties-1)
     - [Large Image](#large-image)
     - [Large Text](#large-text)
     - [Small Image](#small-image)
     - [Small Text](#small-text)
 - [Party Size](#party-size)
-  - [Description](#description-2)
+  - [Description](#description-5)
   - [Properties](#properties-2)
     - [Current Size](#current-size)
     - [Max Size](#max-size)
 - [Activity Party](#activity-party)
-  - [Description](#description-3)
+  - [Description](#description-6)
   - [Properties](#properties-3)
     - [ID](#id)
     - [Size](#size)
 - [Activity Secrets](#activity-secrets)
-  - [Description](#description-4)
+  - [Description](#description-7)
   - [Properties](#properties-4)
     - [Match](#match)
     - [Join](#join)
     - [Spectate](#spectate)
 - [Activity](#activity)
-  - [Description](#description-5)
+  - [Description](#description-8)
   - [Properties](#properties-5)
     - [Application ID](#application-id)
     - [Name](#name)
@@ -44,7 +53,7 @@ This module (and its corresponding manager) helps you to manage Rich Presence an
     - [Secrets](#secrets)
     - [Instance](#instance)
 - [Activity Manager](#activity-manager)
-  - [Description](#description-6)
+  - [Description](#description-9)
   - [Methods](#methods)
     - [Register Command](#register-command)
     - [Register Steam](#register-steam)
@@ -65,6 +74,48 @@ This module (and its corresponding manager) helps you to manage Rich Presence an
     - [Accept Invite Callback](#accept-invite-callback)
 
 <!-- TOC End -->
+# Activity Type (Enum)
+
+> `Discord.ActivityType`
+
+## Description
+
+Enum for the different type of activities.
+
+## Items
+
+- `0: PLAYING`
+- `1: STREAMING`
+- `2: LISTENING`
+- `3: WATCHING`
+
+# Activity Action Type (Enum)
+
+> `Discord.ActivityActionType`
+
+## Description
+
+Enum for the different types of activity actions.
+
+## Items
+
+- `1: JOIN`
+- `2: SPECTATE` `[Deprecated]`
+
+# Activity Join Request Reply (Enum)
+
+> `Discord.ActivityJoinRequestReply`
+
+## Description
+
+Enum for the different types of request reply.
+
+## Items
+
+- `0: NO`
+- `1: YES`
+- `2: IGNORE`
+
 # Activity Timestamps
 
 > `Discord.ActivityTimestamps`

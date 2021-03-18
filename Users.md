@@ -3,8 +3,14 @@ This module (and its [corresponding manager](#user-manager)) can be used to retr
 <!-- TOC Start -->
 # Contents
 
-- [User](#user)
+- [User Flag (Enum)](#user-flag-enum)
   - [Description](#description)
+  - [Items](#items)
+- [Premium Type (Enum)](#premium-type-enum)
+  - [Description](#description-1)
+  - [Items](#items-1)
+- [User](#user)
+  - [Description](#description-2)
   - [Properties](#properties)
     - [ID](#id)
     - [Username](#username)
@@ -12,7 +18,7 @@ This module (and its [corresponding manager](#user-manager)) can be used to retr
     - [Avatar](#avatar)
     - [Bot](#bot)
 - [User Manager](#user-manager)
-  - [Description](#description-1)
+  - [Description](#description-3)
   - [Methods](#methods)
     - [Get Current User](#get-current-user)
     - [Get User](#get-user)
@@ -26,6 +32,36 @@ This module (and its [corresponding manager](#user-manager)) can be used to retr
     - [Current User Has Flag Callback](#current-user-has-flag-callback)
 
 <!-- TOC End -->
+# User Flag (Enum)
+
+> `Discord.UserFlag`
+
+## Description
+
+Enum for different user flags.
+
+## Items
+
+- `2: PARTNER`
+- `4: HYPESQUAD_EVENTS`
+- `64: HYPESQUAD_HOUSE_1`
+- `128: HYPESQUAD_HOUSE_2`
+- `256: HYPESQUAD_HOUSE_3`
+
+# Premium Type (Enum)
+
+> `Discord.PremiumType`
+
+## Description
+
+Enum for different types of user premium subscriptions.
+
+## Items
+
+- `0: NONE`
+- `1: TIER_1`
+- `2: TIER_2`
+
 # User
 
 > `Discord.User`

@@ -26,6 +26,18 @@ This module (and its [corresponding manager](#image-manager)) helps you fetch da
     - [Get Data Callback](#get-data-callback)
 
 <!-- TOC End -->
+# Image Type (Enum)
+
+> `Discord.ImageType`
+
+## Description
+
+Enum for the different types of Discord images.
+
+## Items
+
+- `0: USER`
+
 # Image Dimensions
 
 > `Discord.ImageDimensions`
