@@ -306,6 +306,7 @@ func _current_user_has_flag_callback(result: int, has_flag: bool) -> void:
 		print("Current user isn't in Hypesquad House 1.")
 
 ```
+
 ## Signals
 
 ### Current User Update
