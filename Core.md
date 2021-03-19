@@ -147,6 +147,31 @@ Initialises the Core.
 
 `Discord.Result` - The result from the command.
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+
+
+func _ready() -> void:
+	discord = Discord.Core.new()
+	var result: int = discord.create(
+		807697044516372541,
+		Discord.CreateFlags.DEFAULT
+	)
+
+	if result != Discord.Result.OK:
+		print(
+			"Failed to initialise Discord Core: ",
+			result
+		)
+		discord = null
+		return
+
+	print("Initialised core successfully.")
+
+```
+
 ### Set Log Hook
 
 > `set_hook_log(min_level: Discord.LogLevel, [hook_target: Object, hook_method: String]) -> Discord.Result`
@@ -171,6 +196,22 @@ Has a corresponding signal [`log_hook`](#log-hook) that can be used instead of t
 
 `Discord.Result` - The result of the command, will always return `INVALID_COMMAND` if `Create` has not yet been called.
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+
+
+func _ready() -> void:
+	# ...
+	discord.set_log_hook(Discord.LogLevel.DEBUG, self, "_log_hook")
+
+
+func _log_hook(level: int, message: String) -> void:
+	print("[DISCORD] ", level, ": ", message)
+
+```
+
 ### Run Callbacks
 
 > `run_callbacks() -> Discord.Result`
@@ -180,6 +221,20 @@ Runs any callbacks, it is recommended to put this in `_process`.
 #### Returns
 
 `Discord.Result` - The result of the command, will always return `INVALID_COMMAND` if `Create` has not yet been called.
+
+#### Example
+
+```gscript
+var discord: Discord.Core
+
+
+func _process(_delta: float) -> void:
+	var result: int = discord.run_callbacks()
+	if result != Discord.Result.OK:
+		print("Failed to run callbacks, aborting: ", result)
+		discord = null
+
+```
 
 ### Get User Manager
 
@@ -191,6 +246,19 @@ Gets the User Manager for this Discord instance.
 
 `Discord.UserManager` - The corresponding User Manager.
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var users: Discord.UserManager
+
+
+func _ready() -> void:
+	# ...
+	users = discord.get_user_manager()
+
+```
+
 ### Get Image Manager
 
 > `get_image_manager() -> Discord.ImageManager`
@@ -200,6 +268,17 @@ Gets the Image Manager for this Discord instance.
 #### Returns
 
 `Discord.ImageManager` - The corresponding Image Manager.
+
+```gdscript
+var discord: Discord.Core
+var images: Discord.ImageManager
+
+
+func _ready() -> void:
+	# ...
+	images = discord.get_image_manager()
+
+```
 
 ### Get Activity Manager
 
@@ -211,6 +290,19 @@ Gets the Activity Manager for this Discord instance.
 
 `Discord.ActivityManager` - The corresponding Activity Manager.
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities = discord.get_activity_manager()
+
+```
+
 ### Get Relationship Manager
 
 > `get_relationship_manager() -> Discord.RelationshipManager`
@@ -220,6 +312,19 @@ Gets the Relationship Manager for this Discord instance.
 #### Returns
 
 `Discord.RelationshipManager` - The corresponding Relationship Manager.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var relationships: Discord.RelationshipManager
+
+
+func _ready() -> void:
+	# ...
+	relationships = discord.get_relationship_manager()
+
+```
 
 ## Signals
 
@@ -234,3 +339,4 @@ Alternative to the object & method args of [`set_log_hook`](#set-log-hook).
 - `level: Discord.LogLevel` - The level of the log event.
 
 - `message: String` - The log message.
+
