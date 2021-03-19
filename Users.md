@@ -143,6 +143,29 @@ Should only be called after the `current_user_update` signal is released.
 
   `get_current_user_callback(result: Discord.Result, user: Discord.User)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var users: Discord.UserManager
+
+
+func _ready() -> void:
+	# ...
+	yield(users, "current_user_update")
+
+	users.get_current_user(self, "_get_current_user_callback")
+
+
+func _get_current_user_callback(result: int, user: Discord.User) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to get current user: ", result)
+		return
+
+	print("Got current user: ", user.username, "#", user.discriminator)
+
+```
+
 ### Get User
 
 > `get_user(user_id: int, [callback_target: Object, callback_method: String]) -> void`
@@ -162,6 +185,27 @@ Has a corresponding signal [`get_user_callback`](#get-user-callback) that can be
 
   `get_user_callback(result: Discord.Result, user: Discord.User)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var users: Discord.UserManager
+
+
+func _ready() -> void:
+	# ...
+	users.get_user(425340416531890178, self, "_get_user_callback")
+
+
+func _get_user_callback(result: int, user: Discord.User) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to get user: ", result)
+		return
+
+	print("Got user: ", user.username, "#", user.discriminator)
+
+```
+
 ### Get Current User Premium Type
 
 > `get_current_user_premium_type([callback_target: Object, callback_method: String]) -> void`
@@ -178,6 +222,38 @@ Should only be called after the `current_user_update` signal is released.
   `callback_method: String` - The callback method's name.
 
   `get_current_user_premium_type_callback(result: Discord.Result, premium_type: Discord.PremiumType)`
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var users: Discord.UserManager
+
+
+func _ready() -> void:
+	# ...
+	yield(users, "current_user_update")
+
+	users.get_current_user_premium_type(
+		self,
+		"_get_current_user_premium_type_callback"
+	)
+
+
+func _get_current_user_premium_type_callback(result: int, premium_type: int) -> void:
+	if result != Discord.Result.OK:
+		print(
+			"Failed to get current user's premium type: ",
+			result
+		)
+		return
+
+	print(
+		"Got current user's premium type: ",
+		premium_type
+	)
+
+```
 
 ### Current User Has Flag
 
@@ -200,6 +276,36 @@ Should only be called after the `current_user_update` signal is released.
 
   `current_user_has_flag_callback(result: Discord.Result, has_flag: bool)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var users: Discord.UserManager
+
+
+func _ready() -> void:
+	# ...
+	yield(users, "current_user_update")
+
+	users.current_user_has_flag(
+		Discord.UserFlag.HYPESQUAD_HOUSE_1
+		self, "_current_user_has_flag_callback"
+	)
+
+
+func _current_user_has_flag_callback(result: int, has_flag: bool) -> void:
+	if result != Discord.Result.OK:
+		print(
+			"Failed to see if the current user is part of Hype Squad House 1: ",
+			result
+		)
+
+	if has_flag:
+		print("Current user is in Hypesquad House 1.")
+	else:
+		print("Current user isn't in Hypesquad House 1.")
+
+```
 ## Signals
 
 ### Current User Update
@@ -207,6 +313,26 @@ Should only be called after the `current_user_update` signal is released.
 > `current_user_update()`
 
 Called when the user has updated their information, or when the user is first fetched.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var users: Discord.UserManager
+
+
+func _ready() -> void:
+	# ...
+	users.connect(
+		"current_user_update",
+		self, "_on_current_user_update"
+	)
+
+
+func _on_current_user_update() -> void:
+	print("The current user was updated.")
+
+```
 
 ### Get Current User Callback
 
