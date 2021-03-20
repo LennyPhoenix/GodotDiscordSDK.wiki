@@ -235,7 +235,7 @@ Has a corresponding signal [`get_data_callback`](#get-data-callback) that can be
   `callback_method: String` - The callback method's name.
   
   `get_data_callback(result: Discord.Result, data: PoolByteArray)`
-  
+
 #### Example
 
 ```gdscript
