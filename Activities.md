@@ -402,6 +402,19 @@ On macOS, due to the way Discord registers executables, your game needs to be bu
 
 `Discord.Result` - The result of the operation.
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.register_command(OS.get_executable_path())
+
+```
+
 ### Register Steam
 
 > `register_steam(steam_id: int) -> Discord.Result`
@@ -415,6 +428,19 @@ Used if you are distributing this SDK on Steam. Registers your game's Steam app 
 #### Returns
 
 `Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.register_steam(INSERT_STEAM_ID)
+
+```
 
 ### Update Activity
 
@@ -435,6 +461,35 @@ Has a corresponding signal [`update_activity_callback`](#update-activity-callbac
 
   `update_activity_callback(result: Discord.Result)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+
+	var activity: = Discord.Activity.new()
+	activity.state = "Testing..."
+	activity.details = "Still testing..."
+	activity.timestamps.start = OS.get_unix_time()
+	activity.assets.large_image = "icon"
+	activity.assets.large_text = "Powered by the GodotDiscordSDK"
+
+	activities.update_activity(activity, self, "_update_activity_callback")
+
+
+func _update_activity_callback(result: int) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to update activity: ", result)
+		return
+
+	print("Successfully updated the current activity!")
+
+```
+
 ### Clear Activity
 
 > `clear_activity([callback_target: Object, callback_method: String]) -> void`
@@ -449,6 +504,27 @@ Has a corresponding signal [`clear_activity_callback`](#clear-activity-callback)
   `callback_method: String` - The callback method's name.
 
   `clear_activity_callback(result: Discord.Result)`
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.clear_activity(self, "_clear_activity_callback")
+
+
+func _clear_activity_callback(result: int) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to clear activity: ", result)
+		return
+
+	print("Successfully cleared the current activity!")
+
+```
 
 ### Send Request Reply
 
@@ -471,12 +547,47 @@ Has a corresponding signal [`send_request_reply_callback`](#send-request-reply-c
 
   `send_request_reply_callback(result: Discord.Result)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.connect(
+		"activity_join_request",
+		self, "_on_activity_join_request"
+	)
+
+
+func _on_activity_join_request(user: Discord.User) -> void:
+	print(
+		"Received join request from @",
+		user.username, "#", user.discriminator
+	)
+
+	activities.send_request_reply(
+		user.id, Discord.ActivityJoinRequestReply.YES,
+		self, "_send_request_reply_callback"
+	)
+
+
+func _send_request_reply_callback(result: int) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to send request reply: ", result)
+
+	print("Successfully accepted activity join request.")
+
+```
+
 ### Send Invite
 
 > `send_invite(user_id: int, type: Discord.ActivityActionType, content: String, [callback_target: Object, callback_method: String]) -> void`
 
 Sends a game invite to a given user. If you do not have a valid activity with all the required fields, this call will error. See [Activity Action Field Requirements](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements) for the fields required to have join and ~spectate~ invites function properly.
-Has a corresponding signal [`send_invite__callback`](#send-invite-callback) that can be used instead of the optional target & method args.
+Has a corresponding signal [`send_invite_callback`](#send-invite-callback) that can be used instead of the optional target & method args.
 
 #### Arguments
 
@@ -493,6 +604,48 @@ Has a corresponding signal [`send_invite__callback`](#send-invite-callback) that
   `callback_method: String` - The callback method's name.
 
   `send_invite_callback(result: Discord.Result)`
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+
+	var activity: = Discord.Activity.new()
+	# ...
+	activity.party.id = "PARTY_ID"
+	activity.secrets.join = "SUPER_SECRET_VALUE"
+	activity.party.size.current_size = 1
+	activity.party.size.max_size = 2
+
+	activities.update_activity(
+		activity,
+		self, "_update_activity_callback"
+	)
+
+
+func _update_activity_callback(result: int) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to update activity: ", result)
+		return
+
+	activities.send_invite(
+		425340416531890178, "Here is an activity invite:",
+		self, "_send_invite_callback"
+	)
+
+
+func _send_invite_callback(result: int) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to send invite: ", result)
+
+	print("Successfully sent activity invite.")
+
+```
 
 ### Accept Invite
 
@@ -513,6 +666,36 @@ Has a corresponding signal [`accept_invite_callback`](#accept-invite-callback) t
 
   `accept_invite_callback(result: Discord.Result)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.connect(
+		"acivity_invite",
+		self, "_on_activity_invite"
+	)
+
+
+func _on_activity_invite(type: int, user: Discord.User, activity: Discord.Activity) -> void:
+	activities.accept_invite(
+		user.id,
+		self, "_accept_invite_callback"
+	)
+
+
+func _accept_invite_callback(result: int) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to accept invite: ", result)
+
+	print("Successfully accepted activity invite.")
+
+```
+
 ## Signals
 
 ### Activity Join
@@ -525,6 +708,26 @@ Fires when a user accepts a game chat invite or receives confirmation from Askin
 
 - `join_secret: String` - The secret to join the user's game.
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.connect(
+		"acivity_join",
+		self, "_on_activity_join"
+	)
+
+
+func _on_activity_join(join_secret: String) -> void:
+	print("Successfully joined activity with join secret: ", join_secret)
+
+```
+
 ### Activity Spectate
 
 > `activity_spectate(spectate_secret: String)`
@@ -536,6 +739,26 @@ Fires when a user accepts a spectate chat invite or clicks the Spectate button o
 
 - `spectate_secret: String` - The secret to join the user's game as a spectator.
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.connect(
+		"acivity_spectate",
+		self, "_on_activity_spectate"
+	)
+
+
+func _on_activity_spectate(spectate_secret: String) -> void:
+	print("Successfully spectated activity with spectate secret: ", join_secret)
+
+```
+
 ### Activity Join Request
 
 > `activity_join_request(user: Discord.User)`
@@ -545,6 +768,29 @@ Fires when a user asks to join the current user's game.
 #### Arguments
 
 - `user: Discord.User` - The user asking to join.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.connect(
+		"activity_join_request",
+		self, "_on_activity_join_request"
+	)
+
+
+func _on_activity_join_request(user: Discord.User) -> void:
+	print(
+		"Received join request from @",
+		user.username, "#", user.discriminator
+	)
+
+```
 
 ### Activity Invite
 
@@ -559,6 +805,29 @@ Fires when the user receives a join or ~spectate~ invite.
 - `user: Discord.User` - The user asking to join.
 
 - `activity: Discord.Activity` - The inviting user's current activity.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var activities: Discord.ActivityManager
+
+
+func _ready() -> void:
+	# ...
+	activities.connect(
+		"acivity_invite",
+		self, "_on_activity_invite"
+	)
+
+
+func _on_activity_invite(type: int, user: Discord.User, activity: Discord.Activity) -> void:
+	print(
+		"Received activity invite for ", activity.name, " from @",
+		user.username, "#", user.discriminator
+	)
+
+```
 
 ### Update Activity (Callback)
 
