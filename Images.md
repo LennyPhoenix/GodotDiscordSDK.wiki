@@ -137,6 +137,31 @@ Has a corresponding signal [`fetch_callback`](#fetch-callback) that can be used 
   `callback_method: String` - The callback method's name.
 
   `fetch_callback(result: Discord.Result, handle: Discord.ImageHandle)`
+  
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var images: Discord.ImageManager
+
+
+func _ready() -> void:
+	# ...
+
+	var handle: = Discord.ImageHandle.new()
+	handle.id = 425340416531890178
+	handle.size = 256
+	images.fetch(handle, true, self, "_fetch_callback")
+
+
+func _fetch_callback(result: int, handle: Discord.ImageHandle) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to fetch user image: ", result)
+		return
+
+	print("Fetched image successfully!")
+
+```
 
 ### Get Dimensions
 
@@ -157,6 +182,41 @@ Has a corresponding signal [`get_dimensions_callback`](#get-dimensions-callback)
 
   `get_dimensions_callback(result: Discord.Result, dimensions: Discord.ImageDimensions)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var images: Discord.ImageManager
+
+
+func _ready() -> void:
+	# ...
+
+	var handle: = Discord.ImageHandle.new()
+	handle.id = 425340416531890178
+	handle.size = 256
+	images.fetch(handle, true, self, "_fetch_callback")
+
+
+func _fetch_callback(result: int, handle: Discord.ImageHandle) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to fetch user image: ", result)
+		return
+
+	images.get_dimensions(handle, self, "_get_dimensions_callback")
+
+
+func _get_dimensions_callback(result: int, dimensions: Discord.ImageDimensions) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to get image dimensions: ", result)
+		return
+
+	print("Got image dimensions!")
+	print("Width: ", dimensions.width)
+	print("Height: ", dimensions.height)
+
+```
+
 ### Get Data
 
 > `get_data(handle: Discord.ImageHandle, [callback_target: Object, callback_method: String]) -> void`
@@ -175,6 +235,59 @@ Has a corresponding signal [`get_data_callback`](#get-data-callback) that can be
   `callback_method: String` - The callback method's name.
   
   `get_data_callback(result: Discord.Result, data: PoolByteArray)`
+  
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var images: Discord.ImageManager
+
+
+func _ready() -> void:
+	# ...
+
+	var handle: = Discord.ImageHandle.new()
+	handle.id = 425340416531890178
+	handle.size = 256
+	images.fetch(handle, true, self, "_fetch_callback")
+
+
+func _fetch_callback(result: int, handle: Discord.ImageHandle) -> void:
+	if result != Discord.Result.OK:
+		print("Failed to fetch user image: ", result)
+		return
+
+	# Get the image's dimensions, we need these for later.
+	images.get_dimensions(handle)
+	var ret: Array = yield(images, "get_dimensions_callback")
+	var result: int = ret[0]
+	var dimensions: Discord.ImageDimensions = ret[1]
+
+	if result != Discord.Result.OK:
+		print("Failed to get image dimensions: ", result)
+		return
+
+	# Get the image's byte data.
+	images.get_data(handle)
+	ret = yield(images, "get_data_callback")
+	result = ret[0]
+	var data: PoolByteArray = ret[1]
+
+	if result != Discord.Result.OK:
+		print("Failed to get image data: ", result)
+		return
+
+	var image: = Image.new()
+	image.create_from_data(
+		dimensions.width, dimensions.height,
+		false, Image.FORMAT_RGBA8, # Make sure to use RGBA8 image format.
+		data
+	)
+	image.unlock()
+
+	print("Created image from data: ", image)
+
+```
 
 ## Signals
 
