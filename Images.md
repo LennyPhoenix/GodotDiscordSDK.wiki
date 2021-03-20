@@ -3,27 +3,30 @@ This module (and its [corresponding manager](#image-manager)) helps you fetch da
 <!-- TOC Start -->
 # Contents
 
-- [Image Dimensions](#image-dimensions)
+- [Image Type (Enum)](#image-type-enum)
   - [Description](#description)
+  - [Items](#items)
+- [Image Dimensions](#image-dimensions)
+  - [Description](#description-1)
   - [Properties](#properties)
     - [Width](#width)
     - [Height](#height)
 - [Image Handle](#image-handle)
-  - [Description](#description-1)
+  - [Description](#description-2)
   - [Properties](#properties-1)
     - [Type](#type)
     - [ID](#id)
     - [Size](#size)
 - [Image Manager](#image-manager)
-  - [Description](#description-2)
+  - [Description](#description-3)
   - [Methods](#methods)
     - [Fetch](#fetch)
     - [Get Dimensions](#get-dimensions)
     - [Get Data](#get-data)
   - [Signals](#signals)
-    - [Fetch Callback](#fetch-callback)
-    - [Get Dimensions Callback](#get-dimensions-callback)
-    - [Get Data Callback](#get-data-callback)
+    - [Fetch (Callback)](#fetch-callback)
+    - [Get Dimensions (Callback)](#get-dimensions-callback)
+    - [Get Data (Callback)](#get-data-callback)
 
 <!-- TOC End -->
 # Image Type (Enum)
@@ -175,7 +178,7 @@ Has a corresponding signal [`get_data_callback`](#get-data-callback) that can be
 
 ## Signals
 
-### Fetch Callback
+### Fetch (Callback)
 
 > `fetch_callback(result: Discord.Result, handle: Discord.ImageHandle)`
 
@@ -187,7 +190,7 @@ Alternative to the object & method args of [`fetch`](#fetch).
 
 - `handle: Discord.ImageHandle` - The resulting fetched image handle.
 
-### Get Dimensions Callback
+### Get Dimensions (Callback)
 
 > `get_dimensions_callback(result: Discord.Result, dimensions: Discord.ImageDimensions)`
 
@@ -199,7 +202,7 @@ Alternative to the object & method args of [`get_dimensions`](#get-dimensions).
 
 - `dimensions: Discord.ImageDimensions` - The source image's dimensions.
 
-### Get Data Callback
+### Get Data (Callback)
 
 > `get_data_callback(result: Discord.Result, data: PoolByteArray)`
 

@@ -26,10 +26,10 @@ This module (and its [corresponding manager](#user-manager)) can be used to retr
     - [Current User Has Flag](#current-user-has-flag)
   - [Signals](#signals)
     - [Current User Update](#current-user-update)
-    - [Get Current User Callback](#get-current-user-callback)
-    - [Get User Callback](#get-user-callback)
-    - [Get Current User Premium Type Callback](#get-current-user-premium-type-callback)
-    - [Current User Has Flag Callback](#current-user-has-flag-callback)
+    - [Get Current User (Callback)](#get-current-user-callback)
+    - [Get User (Callback)](#get-user-callback)
+    - [Get Current User Premium Type (Callback)](#get-current-user-premium-type-callback)
+    - [Current User Has Flag (Callback)](#current-user-has-flag-callback)
 
 <!-- TOC End -->
 # User Flag (Enum)
@@ -335,7 +335,7 @@ func _on_current_user_update() -> void:
 
 ```
 
-### Get Current User Callback
+### Get Current User (Callback)
 
 > `get_current_user_callback(result: Discord.Result, user: Discord.User)`
 
@@ -347,7 +347,7 @@ Alternative to the object & method args of [`get_current_user`](#get-current-use
 
 - `user: Discord.User` - The current user data.
 
-### Get User Callback
+### Get User (Callback)
 
 > `get_user_callback(result: Discord.Result, user: Discord.User)`
 
@@ -359,7 +359,7 @@ Alternative to the object & method args of [`get_user`](#get-user).
 
 - `user: Discord.User` - The fetched user data.
 
-### Get Current User Premium Type Callback
+### Get Current User Premium Type (Callback)
 
 > `get_current_user_premium_type_callback(result: Discord.Result, premium_type: Discord.PremiumType)`
 
@@ -371,7 +371,7 @@ Alternative to the object & method args of [`get_current_user_premium_type`](#ge
 
 - `premium_type: Discord.PremiumType` - The premium type of the current user.
 
-### Current User Has Flag Callback
+### Current User Has Flag (Callback)
 
 > `current_user_has_flag_callback(result: Discord.Result, has_flag: bool)`
 

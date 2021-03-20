@@ -67,11 +67,11 @@ This module (and its corresponding manager) helps you to manage Rich Presence an
     - [Activity Spectate](#activity-spectate)
     - [Activity Join Request](#activity-join-request)
     - [Activity Invite](#activity-invite)
-    - [Update Activity Callback](#update-activity-callback)
-    - [Clear Activity Callback](#clear-activity-callback)
-    - [Send Request Reply Callback](#send-request-reply-callback)
-    - [Send Invite Callback](#send-invite-callback)
-    - [Accept Invite Callback](#accept-invite-callback)
+    - [Update Activity (Callback)](#update-activity-callback)
+    - [Clear Activity (Callback)](#clear-activity-callback)
+    - [Send Request Reply (Callback)](#send-request-reply-callback)
+    - [Send Invite (Callback)](#send-invite-callback)
+    - [Accept Invite (Callback)](#accept-invite-callback)
 
 <!-- TOC End -->
 # Activity Type (Enum)
@@ -560,7 +560,7 @@ Fires when the user receives a join or ~spectate~ invite.
 
 - `activity: Discord.Activity` - The inviting user's current activity.
 
-### Update Activity Callback
+### Update Activity (Callback)
 
 > `update_activity_callback(result: Discord.Result)`
 
@@ -570,7 +570,7 @@ Alternative to the object & method args of [`update_activity`](#update-activity)
 
 - `result: Discord.Result` - The result of the command.
 
-### Clear Activity Callback
+### Clear Activity (Callback)
 
 > `clear_activity_callback(result: Discord.Result)`
 
@@ -580,7 +580,7 @@ Alternative to the object & method args of [`clear_activity`](#clear-activity).
 
 - `result: Discord.Result` - The result of the command.
 
-### Send Request Reply Callback
+### Send Request Reply (Callback)
 
 > `send_request_reply_callback(result: Discord.Result)`
 
@@ -590,7 +590,7 @@ Alternative to the object & method args of [`send_request_reply`](#send-request-
 
 - `result: Discord.Result` - The result of the command.
 
-### Send Invite Callback
+### Send Invite (Callback)
 
 > `send_invite_callback(result: Discord.Result)`
 
@@ -600,7 +600,7 @@ Alternative to the object & method args of [`send_invite`](#send-invite).
 
 - `result: Discord.Result` - The result of the command.
 
-### Accept Invite Callback
+### Accept Invite (Callback)
 
 > `accept_invite_callback(result: Discord.Result)`
 

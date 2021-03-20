@@ -33,9 +33,9 @@ This module (and its [corresponding manager](#relationship-manager)) helps you a
   - [Signals](#signals)
     - [Refresh](#refresh)
     - [Relationship Update](#relationship-update)
-    - [Get Callback](#get-callback)
-    - [Get At Callback](#get-at-callback)
-    - [Count Callback](#count-callback)
+    - [Get (Callback)](#get-callback)
+    - [Get At (Callback)](#get-at-callback)
+    - [Count (Callback)](#count-callback)
 
 <!-- TOC End -->
 # Status (Enum)
@@ -261,7 +261,7 @@ Fires when a relationship in the filtered list changes, like an updated presence
 
 - `relationship: Discord.Relationship` - The relationship that changed.
 
-### Get Callback
+### Get (Callback)
 
 > `get_callback(result: Discord.Result, relationship: Discord.Relationship)`
 
@@ -273,7 +273,7 @@ Alternative to the object & method args of [`get`](#get).
 
 - `relationship: Discord.Relationship` - The relationship between you and the user.
 
-### Get At Callback
+### Get At (Callback)
 
 > `get_at_callback(result: Discord.Result, relationship: Discord.Relationship)`
 
@@ -285,7 +285,7 @@ Alternative to the object & method args of [`get_at`](#get-at).
 
 - `relationship: Discord.Relationship` - The relationship between you and the user.
 
-### Count Callback
+### Count (Callback)
 
 > `count_callback(result: Discord.Result, count: int)`
 
