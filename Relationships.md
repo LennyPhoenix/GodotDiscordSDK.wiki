@@ -172,15 +172,15 @@ Should only be called after the `refresh` signal is released.
 var discord: Discord.Core
 var relationships: Discord.RelationshipManager
 
-func _ready() -> void:
-    relationship = discord.get_relationship_manager()
 
-    yield(relationships, "refresh") # Wait for refresh
-    relationships.filter(self, "_filter")
+func _ready() -> void:
+	# ...
+	yield(relationships, "refresh") # Wait for refresh
+	relationships.filter(self, "_filter")
 
 
 func _filter(relationship: Discord.Relationship) -> bool:
-    return relationship.type == Discord.RelationshipType.FRIEND  # Only return `true` if they are a friend.
+	return relationship.type == Discord.RelationshipType.FRIEND  # Only return `true` if they are a friend.
 
 ```
 
@@ -205,6 +205,31 @@ Should only be called after the `refresh` signal is released.
 
   `get_callback(result: Discord.Result, relationship: Discord.Relationship)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var relationships: Discord.RelationshipManager
+
+
+func _ready() -> void:
+	# ...
+	yield(relationships, "refresh")
+	relationships.get(
+		425340416531890178,
+		self, "_get_callback"
+	)
+
+
+func _get_callback(result: int, relationship: Discord.Relationship) -> void:
+	print(
+		"Your relationship with @",
+		relationship.user.username, "#", relationship.user.discriminator,
+		"is currently of type ", relationship.type, "."
+	)
+	
+```
+
 ### Get At
 
 > `get_at(index: int, [callback_target: Object, callback_method: String]) -> void`
@@ -226,6 +251,33 @@ Requires a filter to be set.
 
   `get_at_callback(result: Discord.Result, relationship: Discord.Relationship)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var relationships: Discord.RelationshipManager
+
+
+func _ready() -> void:
+	# ...
+	yield(relationships, "refresh")
+	relationships.filter(self, "_filter")
+	relationships.get_at(0, self, "_get_at_callback")
+
+
+func _filter(relationship: Discord.Relationship) -> bool:
+	return true
+
+	
+func _get_at_callback(result: int, relationship: Discord.Relationship) -> void:
+	print(
+		"Your relationship at index 0 is currently with @",
+		relationship.user.username, "#", relationship.user.discriminator,
+		"is currently of type ", relationship.type, "."
+	)
+	
+```
+
 ### Count
 
 > `count([callback_target: Object, callback_method: String]) -> void`
@@ -243,6 +295,43 @@ Requires a filter to be set.
 
   `count_callback(result: Discord.Result, count: int)`
 
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var relationships: Discord.RelationshipManager
+
+
+func _ready() -> void:
+	# ...
+	yield(relationships, "refresh")
+	relationships.filter(self, "_filter")
+
+	relationships.count()
+	var ret: Array = yield(relationships, "count_callback")
+	var result: int = ret[0]
+	var count: int = ret[1]
+
+	if result != Discord.Result.OK:
+		print("Failed to get relationships count: ", result)
+		return
+
+	for i in range(count):
+		relationships.get_at(i, self, "_get_at_callback")
+
+
+func _filter(relationship: Discord.Relationship) -> bool:
+	return true
+
+	
+func _get_at_callback(result: int, relationship: Discord.Relationship) -> void:
+	print(
+		"@", relationship.user.username, "#", relationship.user.discriminator,
+		" - ", relationship.type
+	)
+	
+```
+
 ## Signals
 
 ### Refresh
@@ -250,6 +339,20 @@ Requires a filter to be set.
 > `refresh()`
 
 Fires at initialization when Discord has cached a snapshot of the current status of all your relationships. Wait for this to fire before calling `filter` within its callback.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var relationships: Discord.RelationshipManager
+
+
+func _ready() -> void:
+	# ...
+	yield(relationships, "refresh")
+	print("Relationships list cached!")
+
+```
 
 ### Relationship Update
 
@@ -260,6 +363,30 @@ Fires when a relationship in the filtered list changes, like an updated presence
 #### Arguments
 
 - `relationship: Discord.Relationship` - The relationship that changed.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var relationships: Discord.RelationshipManager
+
+
+func _ready() -> void:
+	# ...
+	relationships.connect(
+		"relationship_update",
+		self, "_on_relationship_update"
+	)
+
+
+func _on_relationship_update(relationship: Discord.Relationship) -> void:
+	print(
+		"Relationship with @",
+		relationship.username, "#", relationship.discriminator,
+		" updated to type ", relationship.type, "."
+	)
+
+```
 
 ### Get (Callback)
 
