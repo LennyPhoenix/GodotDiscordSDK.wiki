@@ -157,7 +157,7 @@ Sets the filter for any future relationship commands. Filter should return a boo
 Because signals cannot return a value, this method does not have a corresponding signal callback.
 
 Should only be called after the `refresh` signal is released.
-Note that because of caching, the filter cannot be set multiple times as far as I know, so you will want to set this to the broadest filter you are going to do, then do any other filtering yourself.
+Note that because of caching the filter cannot be set multiple times as far as I know, so you will want to set this to the broadest filter you are going to do then do any other filtering yourself.
 
 #### Arguments
 
