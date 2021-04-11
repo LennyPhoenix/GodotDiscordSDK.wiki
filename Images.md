@@ -109,7 +109,7 @@ Default: `0`
 
 > `Discord.ImageManager`
 
-Extends `Reference`.
+Extends `Object`.
 
 ## Description
 

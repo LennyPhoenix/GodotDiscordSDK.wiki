@@ -378,7 +378,7 @@ Default: `false`
 
 > `Discord.ActivityManager`
 
-Extends `Reference`.
+Extends `Object`.
 
 ## Description
 

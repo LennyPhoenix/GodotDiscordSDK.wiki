@@ -118,7 +118,7 @@ Default: `false`
 
 > `Discord.UserManager`
 
-Extends `Reference`.
+Extends `Object`.
 
 ## Description
 

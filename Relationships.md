@@ -141,7 +141,7 @@ Default: `new Discord.Presence`
 
 > `Discord.RelationshipManager`
 
-Extends `Reference`.
+Extends `Object`.
 
 ## Description
 
