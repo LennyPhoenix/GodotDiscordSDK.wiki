@@ -1,0 +1,114 @@
+This module (and its corresponding manager) provides low-level networking for your game through Discord, allowing you to update routes, open channels, and handle events directly emitted by the SDK.
+
+- Functions as a connection-oriented, TCP-like API, but over UDP
+- Supports "reliable" and "unreliable" connections
+- Packets with loot in them always get there, but player positioning can be eventually consistent
+- Features P2P-like connections, but routed through Discord's high-end server infrastructure
+- Has all the benefits of direct connections, without the IP leaks
+- Provides encryption
+
+<!-- TOC Start -->
+# Contents
+
+- [Network Manager](#network-manager)
+  - [Description](#description)
+  - [Methods](#methods)
+    - [Get Peer ID](#get-peer-id)
+
+<!-- TOC End -->
+
+# Network Manager
+
+> `Discord.NetworkManager`
+
+Extends `Object`.
+
+## Description
+
+Contains methods for networking.
+
+## Methods
+
+### Get Peer ID
+
+> `get_peer_id() -> int`
+
+Get the networking peer ID for the current user, allowing other users to send packets to them.
+
+#### Returns
+
+`int` - The peer ID for the current user.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+
+	var peer_id: int = networking.get_peer_id()
+	print("Current peer ID: ", peer_id)
+
+```
+
+### Flush
+
+> `flush() -> Discord.Result`
+
+Flushes the network. Run this at the end of your game's loop, once you've finished sending all you need to send.
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _process(_delta: float) -> void:
+	if networking:
+		var result: int = networking.flush()
+		if result != Discord.Result.OK:
+			print("Failed to flush network: ", result)
+
+```
+
+## Signals
+
+### Route Update
+
+> `route_update(route: String)`
+
+Fires when your networking route has changed. You should broadcast to other users to whom you are connected that this has changed, probably by updating your lobby member metadata for others to receive.
+
+#### Arguments
+
+- `route: String` - The new route to the user.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+	networking.connect(
+		"route_update",
+		self, "_on_route_update"
+	)
+
+
+func _on_route_update(route: String) -> void:
+	print("Route update: ", route)
+
+```
+
+
