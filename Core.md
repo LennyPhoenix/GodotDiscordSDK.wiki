@@ -22,6 +22,7 @@ This module is the starting point for your Discord SDK application, and contains
     - [Get Image Manager](#get-image-manager)
     - [Get Activity Manager](#get-activity-manager)
     - [Get Relationship Manager](#get-relationship-manager)
+    - [Get Network Manager](#get-network-manager)
   - [Signals](#signals)
     - [Log Hook](#log-hook)
 
@@ -323,6 +324,29 @@ var relationships: Discord.RelationshipManager
 func _ready() -> void:
 	# ...
 	relationships = discord.get_relationship_manager()
+
+```
+
+### Get Network Manager
+
+> `get_network_manager() -> Discord.NetworkManager`
+
+Gets the Network Manager for this Discord instance.
+
+#### Returns
+
+`Discord.NetworkManager` - The corresponding Network Manager.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+	networking = discord.get_network_manager()
 
 ```
 

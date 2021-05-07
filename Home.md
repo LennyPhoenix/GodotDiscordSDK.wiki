@@ -20,3 +20,4 @@ Head over to the [Project Template](https://github.com/LennyPhoenix/GodotDiscord
 - [Images](Images)
 - [Activities](Activities)
 - [Relationships](Relationships)
+- [Networking](Networking)
