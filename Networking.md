@@ -79,6 +79,44 @@ func _process(_delta: float) -> void:
 
 ```
 
+### Open Peer
+
+> `open_peer(peer_id: int, route: String) -> Discord.Result`
+
+Opens a network connection to another Discord user.
+
+#### Arguments
+
+- `peer_id: int` - The peer ID of the user to connect to.
+
+- `route: String` - The route the user is currently broadcasting.
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+
+	var result: int = networking.open_peer(
+		10198723409184,
+		"AyIAAgwPUMS37ApRLo+ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+	)
+
+	if result == Discord.Result.OK:
+		print("Opened peer connection.")
+	else:
+		print("Failed to open peer connection: ", result)
+
+```
+
 ## Signals
 
 ### Route Update
