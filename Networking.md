@@ -117,6 +117,54 @@ func _ready() -> void:
 
 ```
 
+### Open Channel
+
+> `open_channel(peer_id: int, channel_id: int, reliable: bool) -> Discord.Result`
+
+Opens a channel to a user with their given peer ID on the given channel number.
+Requires the connection to have been created with `open_peer`.
+
+#### Arguments
+
+- `peer_id: int` - The peer ID of the user to connect to.
+
+- `channel_id: int` - The channel ID to bind to, an 8-bit integer.
+
+- `reliable: bool` - Whether the channel should be unreliable or reliable.
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+
+	var result: int = networking.open_peer(
+		10198723409184,
+		"AyIAAgwPUMS37ApRLo+ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+	)
+
+	if result != Discord.Result.OK:
+		print("Failed to open peer connection: ", result)
+		return
+
+	result = networking.open_channel(10198723409184, 0, true)
+
+	if result != Discord.Result.OK:
+		print("Failed to open channel: ", result)
+		return
+
+	print("Opened channel successfully!")
+
+```
+
 ## Signals
 
 ### Route Update
