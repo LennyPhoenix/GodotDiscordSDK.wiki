@@ -107,13 +107,61 @@ func _ready() -> void:
 
 	var result: int = networking.open_peer(
 		10198723409184,
-		"AyIAAgwPUMS37ApRLo+ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+		"ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
 	)
 
 	if result == Discord.Result.OK:
 		print("Opened peer connection.")
 	else:
 		print("Failed to open peer connection: ", result)
+
+```
+
+### Update Peer
+
+> `update_peer(peer_id: int, route: String) -> Discord.Result`
+
+Updates the network connection to another Discord user.
+You'll want to call this when notified that the route for a user to which you are connected has changed, most likely from a lobby member update event.
+
+#### Arguments
+
+- `peer_id: int` - The user's peer ID.
+
+- `route: String` - The new route for the user.
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+
+	var result: int = networking.open_peer(
+		10198723409184,
+		"ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+	)
+
+	if result != Discord.Result.OK:
+		print("Failed to open peer connection: ", result)
+		return
+
+	result = networking.update_peer(
+		10198723409184,
+		"ZyLwh1dhI821hryRR5lFXTTSIfaNitgE="
+	)
+
+	if result == Discord.Result.OK:
+		print("Updated peer connection.")
+	else:
+		print("Failed to update peer connection: ", result)
 
 ```
 
@@ -128,7 +176,7 @@ Requires the connection to have been created with `open_peer`.
 
 - `peer_id: int` - The peer ID of the user to connect to.
 
-- `channel_id: int` - The channel ID to bind to, an 8-bit integer.
+- `channel_id: int` - The channel ID to bind to, an integer in the range of 0-127 (7-bits).
 
 - `reliable: bool` - Whether the channel should be unreliable or reliable.
 
@@ -148,7 +196,7 @@ func _ready() -> void:
 
 	var result: int = networking.open_peer(
 		10198723409184,
-		"AyIAAgwPUMS37ApRLo+ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+		"ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
 	)
 
 	if result != Discord.Result.OK:
