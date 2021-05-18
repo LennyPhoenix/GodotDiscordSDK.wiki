@@ -14,6 +14,14 @@ This module (and its corresponding manager) provides low-level networking for yo
   - [Description](#description)
   - [Methods](#methods)
     - [Get Peer ID](#get-peer-id)
+    - [Flush](#flush)
+    - [Open Peer](#open-peer)
+    - [Update Peer](#update-peer)
+    - [Close Peer](#close-peer)
+    - [Open Channel](#open-channel)
+    - [Close Channel](#close-channel)
+  - [Signals](#signals)
+    - [Route Update](#route-update)
 
 <!-- TOC End -->
 
@@ -249,9 +257,58 @@ func _ready() -> void:
 
 	if result != Discord.Result.OK:
 		print("Failed to open channel: ", result)
+	else:
+		print("Opened channel successfully!")
+
+```
+
+### Close Channel
+
+> `close_channel(peer_id: int, channel_id: int) -> Discord.Result`
+
+Close the connection to a given user on the given channel.
+
+#### Arguments
+
+- `peer_id: int` - The peer ID of the user to connect to.
+
+- `channel_id: int` - The channel ID to bind to, an integer in the range of 0-127 (7-bits).
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+
+	var result: int = networking.open_peer(
+		10198723409184,
+		"ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+	)
+
+	if result != Discord.Result.OK:
+		print("Failed to open peer connection: ", result)
 		return
 
-	print("Opened channel successfully!")
+	result = networking.open_channel(10198723409184, 0, true)
+
+	if result != Discord.Result.OK:
+		print("Failed to open channel: ", result)
+		return
+
+	result = networking.close_channel(10198723409184, 0)
+
+	if result != Discord.Result.OK:
+		print("Failed to close channel: ", result)
+	else:
+		print("Closed channel successfully!")
 
 ```
 
