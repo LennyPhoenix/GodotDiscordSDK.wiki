@@ -165,6 +165,48 @@ func _ready() -> void:
 
 ```
 
+### Close Peer
+
+> `close_peer(peer_id: int) -> Discord.Result`
+
+Disconnects the network session from another Discord user.
+
+#### Arguments
+
+- `peer_id: int` - The user's peer ID.
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+
+	var result: int = networking.open_peer(
+		10198723409184,
+		"ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+	)
+
+	if result != Discord.Result.OK:
+		print("Failed to open peer connection: ", result)
+		return
+
+	result = networking.close_peer(10198723409184)
+
+	if result == Discord.Result.OK:
+		print("Closed peer connection.")
+	else:
+		print("Failed to close peer connection: ", result)
+
+```
+
 ### Open Channel
 
 > `open_channel(peer_id: int, channel_id: int, reliable: bool) -> Discord.Result`
