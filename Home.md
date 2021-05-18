@@ -8,7 +8,7 @@ You can download the source code and compile yourself, or download the shared li
 
 ## Quickstart
 
-Head over to the [Project Template](https://github.com/LennyPhoenix/GodotDiscordSDK-ProjectTemplate) and follow the instructions in the README.
+Head over to the [Project Template](https://github.com/LennyPhoenix/GodotDiscordSDK-ProjectTemplate) and follow the instructions in [the README](https://github.com/LennyPhoenix/GodotDiscordSDK-ProjectTemplate#readme).
 
 ## Contents
 
