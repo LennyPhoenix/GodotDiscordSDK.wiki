@@ -1,6 +1,7 @@
 This module is the starting point for your Discord SDK application, and contains the [Core](#core) class which is required to access the other modules.
 
 <!-- TOC Start -->
+
 # Contents
 
 - [Result (Enum)](#result-enum)
@@ -27,6 +28,7 @@ This module is the starting point for your Discord SDK application, and contains
     - [Log Hook](#log-hook)
 
 <!-- TOC End -->
+
 # Result (Enum)
 
 > `Discord.Result`
@@ -225,7 +227,7 @@ Runs any callbacks, it is recommended to put this in `_process`.
 
 #### Example
 
-```gscript
+```gdscript
 var discord: Discord.Core
 
 
@@ -363,4 +365,3 @@ Alternative to the object & method args of [`set_log_hook`](#set-log-hook).
 - `level: Discord.LogLevel` - The level of the log event.
 
 - `message: String` - The log message.
-

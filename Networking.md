@@ -8,6 +8,7 @@ This module (and its corresponding manager) provides low-level networking for yo
 - Provides encryption
 
 <!-- TOC Start -->
+
 # Contents
 
 - [Network Manager](#network-manager)
@@ -20,7 +21,9 @@ This module (and its corresponding manager) provides low-level networking for yo
     - [Close Peer](#close-peer)
     - [Open Channel](#open-channel)
     - [Close Channel](#close-channel)
+    - [Send Message](#send-message)
   - [Signals](#signals)
+    - [Message](#message)
     - [Route Update](#route-update)
 
 <!-- TOC End -->
@@ -312,7 +315,107 @@ func _ready() -> void:
 
 ```
 
+### Send Message
+
+> `send_message(peer_id: int, channel_id: int, data: PoolByteArray) -> Discord.Result`
+
+Sends data to a given peer ID through the given channel.
+Requires the channel to be open with `open_channel`.
+
+#### Arguments
+
+- `peer_id: int` - The peer ID of the user to send a message to.
+
+- `channel_id: int` - The channel ID to send a message through.
+
+- `data: PoolByteArray` - The data to send to the user.
+
+#### Returns
+
+`Discord.Result` - The result of the operation.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+
+	var result: int = networking.open_peer(
+		10198723409184,
+		"ZyLwh5mAOnJ1HRYrr5LfxtTSIfaNitgE="
+	)
+
+	if result != Discord.Result.OK:
+		print("Failed to open peer connection: ", result)
+		return
+
+	result = networking.open_channel(10198723409184, 0, true)
+
+	if result != Discord.Result.OK:
+		print("Failed to open channel: ", result)
+		return
+
+	var message: PoolByteArray = "Hello, World!".to_utf8()
+	result = networking.send_message(10198723409184, 0, message)
+
+	if result != Discord.Result.OK:
+		print("Failed to send message: ", result)
+	else:
+		print("Sent message successfully!")
+
+
+func _process(_delta: float) -> void:
+	# ...
+
+	var result: int = networking.flush()
+	if result != Discord.Result.OK:
+		print("Failed to flush network: ", result)
+
+```
+
 ## Signals
+
+### Message
+
+> `message(peer_id: int, channel_id: int, data: PoolByteArray)`
+
+Fires when a network message is received from another user.
+This callback will only fire if you already have an open channel with the user sending you data.
+
+#### Arguments
+
+- `peer_id: int` - The peer ID of the sender.
+
+- `channel_id: int` - The channel ID the message was sent through.
+
+- `data: PoolByteArray` - The message data that was sent.
+
+#### Example
+
+```gdscript
+var discord: Discord.Core
+var networking: Discord.NetworkManager
+
+
+func _ready() -> void:
+	# ...
+	networking.connect(
+		"message",
+		self, "_on_message"
+	)
+
+
+func _on_message(peer_id: int, channel_id: int, data: PoolByteArray) -> void:
+	print(
+		"Received message from ", peer_id,
+		" on ", channel_id, ": ", data.get_string_from_utf8()
+	)
+
+```
 
 ### Route Update
 
@@ -343,5 +446,3 @@ func _on_route_update(route: String) -> void:
 	print("Route update: ", route)
 
 ```
-
-
