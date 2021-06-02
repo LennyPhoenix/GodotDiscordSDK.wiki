@@ -1,9 +1,11 @@
 This module (and its [corresponding manager](#relationship-manager)) helps you access the relationships your players have made on Discord, allowing you to:
+
 - Access a user's relationships.
 - Filter those relationships based on a given criteria.
 - Build a user's friend list.
 
 <!-- TOC Start -->
+
 # Contents
 
 - [Status (Enum)](#status-enum)
@@ -38,6 +40,7 @@ This module (and its [corresponding manager](#relationship-manager)) helps you a
     - [Count (Callback)](#count-callback)
 
 <!-- TOC End -->
+
 # Status (Enum)
 
 > `Discord.Status`
@@ -97,7 +100,7 @@ Default: `Discord.Status.OFFLINE`
 The user's current activity.
 
 Default: `new Discord.Activity`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 # Relationship
 
@@ -126,7 +129,7 @@ Default: `Discord.RelationshipType.NONE`
 The user the relationship is for.
 
 Default: `new Discord.User`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 ### Presence
 
@@ -135,7 +138,7 @@ Default: `new Discord.User`
 The user's current presence.
 
 Default: `new Discord.Presence`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 # Relationship Manager
 
@@ -228,7 +231,7 @@ func _get_callback(result: int, relationship: Discord.Relationship) -> void:
 		relationship.user.username, "#", relationship.user.discriminator,
 		"is currently of type ", relationship.type, "."
 	)
-	
+
 ```
 
 ### Get At
@@ -269,14 +272,14 @@ func _ready() -> void:
 func _filter(relationship: Discord.Relationship) -> bool:
 	return true
 
-	
+
 func _get_at_callback(result: int, relationship: Discord.Relationship) -> void:
 	print(
 		"Your relationship at index 0 is currently with @",
 		relationship.user.username, "#", relationship.user.discriminator,
 		"is currently of type ", relationship.type, "."
 	)
-	
+
 ```
 
 ### Count
@@ -324,13 +327,13 @@ func _ready() -> void:
 func _filter(relationship: Discord.Relationship) -> bool:
 	return true
 
-	
+
 func _get_at_callback(result: int, relationship: Discord.Relationship) -> void:
 	print(
 		"@", relationship.user.username, "#", relationship.user.discriminator,
 		" - ", relationship.type
 	)
-	
+
 ```
 
 ## Signals

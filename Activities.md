@@ -1,6 +1,7 @@
 This module (and its corresponding manager) helps you to manage Rich Presence and Activities for your game on Discord, allowing other users on Discord to see what they are doing in game.
 
 <!-- TOC Start -->
+
 # Contents
 
 - [Activity Type (Enum)](#activity-type-enum)
@@ -74,6 +75,7 @@ This module (and its corresponding manager) helps you to manage Rich Presence an
     - [Accept Invite (Callback)](#accept-invite-callback)
 
 <!-- TOC End -->
+
 # Activity Type (Enum)
 
 > `Discord.ActivityType`
@@ -243,7 +245,7 @@ Default: `""`
 The size data for a party.
 
 Default: `new Discord.PartySize`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 # Activity Secrets
 
@@ -337,7 +339,7 @@ Default: `""`
 Helps create elapsed/remaining timestamps on a player's activity.
 
 Default: `new Discord.ActivityTimestamps`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 ### Assets
 
@@ -346,7 +348,7 @@ Default: `new Discord.ActivityTimestamps`
 Assets to display on the player's activity.
 
 Default: `new Discord.ActivityAssets`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 ### Party
 
@@ -355,7 +357,7 @@ Default: `new Discord.ActivityAssets`
 Information about the player's party.
 
 Default: `new Discord.ActivityParty`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 ### Secrets
 
@@ -364,7 +366,7 @@ Default: `new Discord.ActivityParty`
 Secret passwords for joining and spectating the player's game.
 
 Default: `new Discord.ActivitySecrets`
-*(Will appear as `[empty]` in the editor due to current limitations.)*
+_(Will appear as `[empty]` in the editor due to current limitations.)_
 
 ### Instance
 
@@ -732,7 +734,7 @@ func _on_activity_join(join_secret: String) -> void:
 
 > `activity_spectate(spectate_secret: String)`
 
-Fires when a user accepts a spectate chat invite or clicks the Spectate button on a user's profile. 
+Fires when a user accepts a spectate chat invite or clicks the Spectate button on a user's profile.
 `[Deprecated]`
 
 #### Arguments

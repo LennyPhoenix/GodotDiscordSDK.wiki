@@ -1,19 +1,21 @@
 - Clone the repository: `git clone https://github.com/LennyPhoenix/GodotDiscordSDK.git`
+
   - Update submodules:
-  
+
   ```cmd
   cd GodotDiscordSDK
   git submodule update --init --recursive --remote
   ```
 
 - Either:
+
   - Run the setup script:
 
     - Windows: `setup.bat`
     - Linux/OSX: `./setup.sh`
 
   - Or manually setup:
-  
+
     - Download the [Discord Game SDK (2.5.6)](https://dl-game-sdk.discordapp.net/2.5.6/discord_game_sdk.zip).
 
     - Copy the `discord_game_sdk.h` file from the `c/` folder of the SDK, and place it in the [`src/`](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/src) folder of the repo.
@@ -36,10 +38,8 @@
   - Download and install [Python](https://python.org/downloads) (Make sure to add to PATH)
   - Install SCons: `python -m pip install -U scons`
   - (Optional) Reload your terminal to update the path variables.
-  
 - Compile the library:
   - Windows Example: `scons platform=windows bits=64`
-  
 - The compiled binaries will be available from [the demo's bin directory](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo/bin).
 
   **NOTE**: The output directory for the compiled binaries can be changed by passing the `target_path` parameter in `scons`, e.g `scons platform=windows bits=64 target_path=project/bin`

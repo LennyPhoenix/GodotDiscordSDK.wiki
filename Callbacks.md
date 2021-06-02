@@ -1,4 +1,5 @@
 <!-- TOC Start -->
+
 # Contents
 
 - [Intro](#intro)
@@ -12,6 +13,7 @@
 - [Ordering](#ordering)
 
 <!-- TOC End -->
+
 # Intro
 
 If a method returns multiple values (for example an error result, and a user object) it will return these items via **callbacks**.
@@ -100,7 +102,7 @@ func _ready() -> void:
     users = discord.get_user_manager()
     users.connect("get_user_callback", self, "_on_get_user_callback")
     # Note that ALL get_user callbacks will now be directed to
-    # _on_get_user_callback, meaning it will be difficult 
+    # _on_get_user_callback, meaning it will be difficult
     # to differentiate where they have come from.
 
     users.get_user(425340416531890178)
@@ -198,7 +200,7 @@ func _ready() -> void:
     discord.create(807697044516372541, Discord.CreateFlags.DEFAULT)
     users = discord.get_user_manager()
     users.connect("get_user_callback", self, "_connected_signal_callback")
-    
+
     print("Start: ", OS.get_ticks_msec())
 
     users.get_user(425340416531890178, self, "_get_user_callback")

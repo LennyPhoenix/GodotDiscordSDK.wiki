@@ -1,6 +1,7 @@
 This module (and its [corresponding manager](#image-manager)) helps you fetch data for images in Discord, mainly user's avatars.
 
 <!-- TOC Start -->
+
 # Contents
 
 - [Image Type (Enum)](#image-type-enum)
@@ -29,6 +30,7 @@ This module (and its [corresponding manager](#image-manager)) helps you fetch da
     - [Get Data (Callback)](#get-data-callback)
 
 <!-- TOC End -->
+
 # Image Type (Enum)
 
 > `Discord.ImageType`
@@ -137,7 +139,7 @@ Has a corresponding signal [`fetch_callback`](#fetch-callback) that can be used 
   `callback_method: String` - The callback method's name.
 
   `fetch_callback(result: Discord.Result, handle: Discord.ImageHandle)`
-  
+
 #### Example
 
 ```gdscript
@@ -233,7 +235,7 @@ Has a corresponding signal [`get_data_callback`](#get-data-callback) that can be
 - `callback_target: Object` - The callback target.
 
   `callback_method: String` - The callback method's name.
-  
+
   `get_data_callback(result: Discord.Result, data: PoolByteArray)`
 
 #### Example

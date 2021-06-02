@@ -1,6 +1,7 @@
 This module (and its [corresponding manager](#user-manager)) can be used to retrieve basic information about a user on Discord, including the current one.
 
 <!-- TOC Start -->
+
 # Contents
 
 - [User Flag (Enum)](#user-flag-enum)
@@ -32,6 +33,7 @@ This module (and its [corresponding manager](#user-manager)) can be used to retr
     - [Current User Has Flag (Callback)](#current-user-has-flag-callback)
 
 <!-- TOC End -->
+
 # User Flag (Enum)
 
 > `Discord.UserFlag`
