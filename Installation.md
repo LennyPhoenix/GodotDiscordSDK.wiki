@@ -1,6 +1,10 @@
 - Download [the discord_sdk](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo/discord_sdk) folder from [the demo project](https://github.com/LennyPhoenix/GodotDiscordSDK/tree/main/demo), and place it anywhere in your project.
 
-- [Compile](Compiling) or download (available as a [release](https://github.com/LennyPhoenix/GodotDiscordSDK/releases) or [artefacts](https://github.com/LennyPhoenix/GodotDiscordSDK/actions)) the Godot Discord SDK shared libraries, and the Discord Game SDK shared libraries (`lib/` of [Discord Game SDK (2.5.6)](https://dl-game-sdk.discordapp.net/2.5.6/discord_game_sdk.zip)).
+- [Compile](Compiling) or download (available as a [release](https://github.com/LennyPhoenix/GodotDiscordSDK/releases) or [artefacts](https://github.com/LennyPhoenix/GodotDiscordSDK/actions)) the Godot Discord SDK shared libraries, and the Discord Game SDK shared libraries (`lib/` of [Discord Game SDK (2.5.6)](https://dl-game-sdk.discordapp.net/2.5.6/discord_game_sdk.zip)). The corresponding shared libraries should be located in the same folder. For example: place the `discord_game_sdk.dll` file in the same folder as the `gdsdk.dll`.
+
+  ![File layout example](https://github.com/LennyPhoenix/GodotDiscordSDK-ProjectTemplate/raw/main/.github/static/binaries.png)
+
+  You may also run the setup script (`setup.bat` or `setup.sh`) instead if applicable.
 
 - Change the paths of [the `.gdnlib` file](https://github.com/LennyPhoenix/GodotDiscordSDK/blob/main/demo/discord_sdk/discord_game_sdk.gdnlib) to match the shared libraries you downloaded earlier.
 
